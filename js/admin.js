@@ -27,7 +27,7 @@
 
         function fill(item) {
             editing.value = item ? String(item.id) : "";
-            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
+            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
                 var field = form.elements[name];
                 if (!field) return;
                 if (!item) {
@@ -91,7 +91,7 @@
         form.addEventListener("submit", function (event) {
             event.preventDefault();
             var payload = {};
-            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
+            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
                 payload[name] = form.elements[name].value.trim();
             });
             payload.published = form.elements.published.checked;

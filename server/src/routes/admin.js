@@ -10,7 +10,7 @@ const multer = require("multer");
 const { prisma } = require("../db");
 const {
     cleanText, pageQuery, paged, publicUser, publicContent,
-    kindFromParam, isSlug, safeAssetUrl, safePageUrl
+    kindFromParam, isSlug, safeAssetUrl, safeMediaUrl, safePageUrl
 } = require("../lib/http");
 const { asyncRoute, requireAdmin } = require("../middleware/security");
 
@@ -50,8 +50,14 @@ function readContentBody(body, partial) {
         || take("summary", 500, !partial) || take("sourceNote", 200, false)
         || take("sourceText", 2000, !partial) || take("modernText", 4000, !partial)
         || take("demoNote", 1000, !partial) || take("imageCaption", 120, false)
+        || take("videoCaption", 200, false)
         || take("points", 800, false) || take("diagram", 20, false);
     if (missing) return { error: "请把展项标题和三段说明填写完整。" };
+    if (!partial || body.videoUrl !== undefined) {
+        const videoUrl = safeMediaUrl(body.videoUrl);
+        if (videoUrl === null) return { error: "短片地址只能填写馆内 assets 或 media 下的 mp4、webm。" };
+        data.videoUrl = videoUrl;
+    }
     if (!partial || body.imageUrl !== undefined) {
         const imageUrl = safeAssetUrl(body.imageUrl);
         if (imageUrl === null) return { error: "图片地址只能填写馆内 assets 或 media 下的图片。" };

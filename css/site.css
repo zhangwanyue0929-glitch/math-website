@@ -524,6 +524,27 @@ table.data th {
     color: var(--red);
 }
 
+.demo-video {
+    margin: 16px 0 0;
+    max-width: 640px;
+}
+
+.demo-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #2a2118;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.demo-video figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
 @media (max-width: 860px) {
     .sheet-grid,
     .admin-shell {

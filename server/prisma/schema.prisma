@@ -71,6 +71,9 @@ model ContentItem {
   demoNote     String      @db.Text
   imageUrl     String      @default("") @db.VarChar(255)
   imageCaption String      @default("") @db.VarChar(200)
+  /// 本馆演示短片，相对地址，例如 assets/video/geyuan.mp4。不是史料影像。
+  videoUrl     String      @default("") @db.VarChar(255)
+  videoCaption String      @default("") @db.VarChar(200)
   demoHref     String      @default("") @db.VarChar(160)
   pageUrl      String      @default("") @db.VarChar(160)
   points       String      @default("") @db.VarChar(800)

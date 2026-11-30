@@ -38,6 +38,13 @@
         }
         var link = article.querySelector("[data-field-href='demoHref']");
         if (link && item.demoHref) link.setAttribute("href", item.demoHref);
+        var video = article.querySelector("video[data-field-src='videoUrl']");
+        if (video && item.videoUrl && window.SuanjingVideo) {
+            SuanjingVideo.fill(video, item.videoUrl, item.videoCaption);
+        } else {
+            var cap = article.querySelector("[data-field='videoCaption']");
+            if (cap && item.videoCaption) cap.textContent = item.videoCaption;
+        }
         var list = article.querySelector("[data-field-list='points']");
         if (list && item.points) {
             SuanjingUI.clear(list);

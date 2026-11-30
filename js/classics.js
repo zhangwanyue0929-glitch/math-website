@@ -14,6 +14,8 @@
             sourceText: "勾股术曰：勾股各自乘，并而开方除之，即弦。",
             bookHref: "classic-jiuzhang.html",
             bookLabel: "阅读《九章算术》",
+            video: "assets/video/gougu.mp4",
+            videoCaption: "本馆制作的演示。勾变化时，弦长按勾股关系跟着变。图形是本馆画的，不是《周髀算经》或《九章算术》的书影。",
             points: [
                 "把图形和数值连在一起，是古代测量术的基本工具。",
                 "可以估算不能直接到达的距离，例如隔河测宽。",
@@ -43,6 +45,8 @@
             sourceText: "出释锁算书，贾宪用此术。",
             bookHref: "person-yanghui.html",
             bookLabel: "阅读杨辉专题",
+            video: "assets/video/yanghui.mp4",
+            videoCaption: "本馆制作的演示。每一数由肩上左右两数相加得到。杨辉写明此术贾宪已用。本片不是宋版书影，也不把这张表说成杨辉的发明。",
             points: [
                 "每一行的和都是 2 的幂。",
                 "斜着读，可以看到自然数、三角数等数列。",
@@ -65,6 +69,8 @@
             sourceText: "割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。",
             bookHref: "person-liuhui.html",
             bookLabel: "阅读刘徽专题",
+            video: "assets/video/geyuan.mp4",
+            videoCaption: "本馆制作的演示。圆内接正多边形从 6 边逐次加倍到 96 边。旁边的圆周率用现代公式估算，只为看出误差变小。这不是刘徽的算筹原图，也不是已经失传的《缀术》。",
             points: [
                 "用算得出的直线段去逼近曲线。",
                 "边数加倍以后，误差明显变小。",
@@ -112,6 +118,8 @@
         if (hit.points) {
             copy.points = hit.points.split("\n").filter(function (line) { return line.trim(); });
         }
+        if (hit.videoUrl) copy.video = hit.videoUrl;
+        if (hit.videoCaption) copy.videoCaption = hit.videoCaption;
         return copy;
     }
 
@@ -138,6 +146,10 @@
         if (key === "gougu") initGougu();
         if (key === "yanghui") initPascal();
         if (key === "circle") initCircle();
+        var host = document.getElementById("classicVideo");
+        if (host && window.SuanjingVideo && item.video) {
+            SuanjingVideo.mount(host, item.video, item.videoCaption);
+        }
         if (window.history && history.replaceState) history.replaceState(null, "", "#" + key);
     }
 

@@ -34,17 +34,24 @@
                 if (part.trim()) document.getElementById("d-modern").appendChild(SuanjingUI.el("p", "", part.trim()));
             });
             document.getElementById("d-demo").textContent = item.demoNote;
+            var media = document.getElementById("d-media");
+            SuanjingUI.clear(media);
+            if (item.imageUrl) {
+                var image = document.createElement("img");
+                image.alt = item.title || "";
+                image.src = item.imageUrl;
+                media.appendChild(image);
+            }
+            var clip = document.getElementById("d-video");
+            SuanjingUI.clear(clip);
+            if (item.videoUrl && window.SuanjingVideo) {
+                SuanjingVideo.mount(clip, item.videoUrl, item.videoCaption);
+            }
             var list = document.getElementById("d-points");
             SuanjingUI.clear(list);
             String(item.points || "").split(/\n/).forEach(function (part) {
                 if (part.trim()) list.appendChild(SuanjingUI.el("li", "", part.trim()));
             });
-            var image = document.getElementById("d-image");
-            if (item.imageUrl) {
-                image.hidden = false;
-                image.src = item.imageUrl;
-                image.alt = item.title;
-            }
             SuanjingUI.offlineNotice(status, "这条展项来自数据库。");
         }).catch(function (error) {
             SuanjingUI.offlineNotice(status, error.message);

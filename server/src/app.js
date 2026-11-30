@@ -25,6 +25,7 @@ function createApp() {
                 // 脚本仍只允许本站文件，不能靠内联脚本插入代码。
                 styleSrc: ["'self'", "'unsafe-inline'"],
                 imgSrc: ["'self'", "data:"],
+                mediaSrc: ["'self'"],
                 connectSrc: ["'self'"],
                 objectSrc: ["'none'"],
                 baseUri: ["'self'"],

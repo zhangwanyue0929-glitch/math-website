@@ -48,6 +48,14 @@ function safeAssetUrl(value) {
     return url;
 }
 
+function safeMediaUrl(value) {
+    const url = cleanText(value, 255);
+    if (!url) return "";
+    if (url.indexOf("..") !== -1) return null;
+    if (!/^(assets|media)\/[A-Za-z0-9._/-]+\.(mp4|webm)$/.test(url)) return null;
+    return url;
+}
+
 function safePageUrl(value) {
     const url = cleanText(value, 160);
     if (!url) return "";
@@ -99,6 +107,8 @@ function publicContent(item) {
         demoNote: item.demoNote,
         imageUrl: item.imageUrl,
         imageCaption: item.imageCaption,
+        videoUrl: item.videoUrl || "",
+        videoCaption: item.videoCaption || "",
         demoHref: item.demoHref,
         pageUrl: item.pageUrl,
         points: item.points,
@@ -118,6 +128,7 @@ module.exports = {
     kindFromParam: kindFromParam,
     isSlug: isSlug,
     safeAssetUrl: safeAssetUrl,
+    safeMediaUrl: safeMediaUrl,
     safePageUrl: safePageUrl,
     pageQuery: pageQuery,
     paged: paged,
