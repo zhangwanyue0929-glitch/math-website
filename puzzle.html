@@ -65,13 +65,22 @@
         </section>
         <section class="block block-demo">
             <h2>辅助演示</h2>
-            <p data-field="demoNote">页面使用“横刀立马”开局。拖动、记步和通关提示都是辅助演示。人物图片是游戏棋子，不是历史肖像。</p>
+            <p data-field="demoNote">页面使用“横刀立马”开局。拖动、记步和通关提示都是辅助演示。人物图片是游戏棋子，不是历史肖像。下方短片由本馆制作，用来看清这个过程，不是古籍影像，也不是人物写真。</p>
+            <figure class="demo-video">
+                <video controls playsinline preload="metadata" poster="assets/video/huarong-poster.jpg" data-field-src="videoUrl" aria-label="本馆制作的演示：华容道">
+                    <source src="assets/video/huarong.webm" type="video/webm">
+                    <source src="assets/video/huarong.mp4" type="video/mp4">
+                    <track kind="captions" srclang="zh-CN" label="中文" src="assets/video/huarong.vtt">
+                </video>
+                <figcaption data-field="videoCaption">本馆制作的演示。华容道是滑块益智游戏：棋子滑进空格。它不是任何一部算经的题目，画面上也不是历史肖像。</figcaption>
+            </figure>
         </section>
         <button id="favBtn" class="btn gap-top" type="button">收藏此页</button>
     </section>
 </main>
 
 <script src="js/api.js"></script>
+<script src="js/demo-videos.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/puzzle.js"></script>

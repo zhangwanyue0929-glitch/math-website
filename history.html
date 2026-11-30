@@ -37,7 +37,7 @@
 
     <div class="timeline-wrap">
         <div class="timeline" role="group" aria-label="数学发展时间轴">
-            <button class="history-card" type="button" data-era="xia" aria-pressed="false">夏商周</button>
+            <button class="history-card is-selected" type="button" data-era="xia" aria-pressed="true">夏商周</button>
             <span class="era-arrow" aria-hidden="true">→</span>
             <button class="history-card" type="button" data-era="han" aria-pressed="false">汉代</button>
             <span class="era-arrow" aria-hidden="true">→</span>
@@ -50,13 +50,25 @@
     </div>
 
     <section id="historyDetail" class="history-detail" aria-live="polite">
-        <h2>点击时间节点查看介绍</h2>
-        <p>示例：汉代《九章算术》形成，中国古代数学体系逐渐完善。</p>
+        <h2>夏商周</h2>
+        <p>商周时期已经用算筹记数，十进位值制开始萌芽。甲骨文和金文中的数字、历法推算，是中国数学的早期形态，也为后来的测量和历算准备了记数方法。</p>
+        <a class="history-more" href="era-xia.html">阅读本期详情</a>
+        <div id="historyVideo">
+            <figure class="demo-video">
+                <video controls playsinline preload="metadata" poster="assets/video/rods-poster.jpg" aria-label="本馆制作的演示：算筹">
+                    <source src="assets/video/rods.webm" type="video/webm">
+                    <source src="assets/video/rods.mp4" type="video/mp4">
+                    <track kind="captions" srclang="zh-CN" label="中文" src="assets/video/rods.vtt">
+                </video>
+                <figcaption>本馆制作的演示。个位用纵式、十位用横式，画面上是二十三。这不是出土算筹的照片。</figcaption>
+            </figure>
+        </div>
     </section>
 </main>
 
 <script src="js/api.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/demo-videos.js"></script>
 <script src="js/history.js"></script>
 <script src="js/particle.js"></script>
 </body>

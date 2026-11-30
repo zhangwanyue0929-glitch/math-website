@@ -106,16 +106,8 @@
     line-height: 1.7;
 }
 
-.video-slot {
+.person-detail .demo-video {
     margin-top: 18px;
-    padding: 14px 12px;
-    text-align: center;
-    color: #a68446;
-    letter-spacing: 0.04em;
-    font-size: 17px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(251, 246, 232, 0.7);
 }
 
 @media (max-width: 860px) {

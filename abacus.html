@@ -72,13 +72,22 @@
         </section>
         <section class="block block-demo">
             <h2>辅助演示</h2>
-            <p data-field="demoNote">点击或拖动算珠，是本馆做的辅助演示。口诀和速度不是某一条史料原文。窄屏可以横向滑动，看完各档。</p>
+            <p data-field="demoNote">点击或拖动算珠，是本馆做的辅助演示。口诀和速度不是某一条史料原文。窄屏可以横向滑动，看完各档。下方短片由本馆制作，用来看清这个过程，不是古籍影像，也不是人物写真。</p>
+            <figure class="demo-video">
+                <video controls playsinline preload="metadata" poster="assets/video/suanpan-poster.jpg" data-field-src="videoUrl" aria-label="本馆制作的演示：算盘">
+                    <source src="assets/video/suanpan.webm" type="video/webm">
+                    <source src="assets/video/suanpan.mp4" type="video/mp4">
+                    <track kind="captions" srclang="zh-CN" label="中文" src="assets/video/suanpan.vtt">
+                </video>
+                <figcaption data-field="videoCaption">本馆制作的演示。上珠一颗当五，下珠一颗当一，靠梁才计数。短片里依次拨出 3、8，再进位成 10。算盘晚于算筹，不是汉代算经里的工具。</figcaption>
+            </figure>
         </section>
         <button id="favBtn" class="btn gap-top" type="button">收藏此页</button>
     </section>
 </main>
 
 <script src="js/api.js"></script>
+<script src="js/demo-videos.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/abacus.js"></script>

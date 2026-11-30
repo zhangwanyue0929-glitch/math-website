@@ -43,7 +43,18 @@ async function main() {
         const found = await prisma.contentItem.findUnique({
             where: { kind_slug: { kind: item.kind, slug: item.slug } }
         });
-        if (found) continue;
+        if (found) {
+            if (!found.videoUrl && item.videoUrl) {
+                await prisma.contentItem.update({
+                    where: { id: found.id },
+                    data: {
+                        videoUrl: item.videoUrl,
+                        videoCaption: item.videoCaption || ""
+                    }
+                });
+            }
+            continue;
+        }
         await prisma.contentItem.create({
             data: {
                 kind: item.kind,
@@ -57,6 +68,8 @@ async function main() {
                 demoNote: item.demoNote,
                 imageUrl: item.imageUrl,
                 imageCaption: item.imageCaption,
+                videoUrl: item.videoUrl || "",
+                videoCaption: item.videoCaption || "",
                 demoHref: item.demoHref,
                 pageUrl: item.pageUrl,
                 points: item.points,

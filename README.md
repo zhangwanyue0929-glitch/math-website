@@ -5,7 +5,46 @@
 仓库里同时有两套跑法：
 
 - 只有网页文件时，用浏览器或 GitHub Pages 打开，展陈、算盘和华容道仍能使用。
-- 本机装好 MySQL 和 Node 之后，注册登录、留言、调查、收藏和后台修改才可用。
+- 本机有 Node.js 和 MySQL 8 之后，注册登录、留言、调查、收藏和后台修改才可用。平时不必按下面的分步命令来，双击「启动.bat」即可。
+
+## 一键运行
+
+给 Windows 10 或 11 用。数据库仍然是 MySQL 8，没有改成别的库。
+
+1. 把整个压缩包**解压到一个文件夹**。文件夹名字里可以有中文或空格，例如 `math-website-main`。不要在压缩包窗口里直接双击 `index.html`，那样图片和短片经常打不开。
+2. 安装 [Node.js 18](https://nodejs.org/zh-cn) 或更高版本，安装时勾选 **Add to PATH**。装好后重新打开一次资源管理器。
+3. 双击解压目录里的 **`启动.bat`**。
+
+脚本会检查 Node，准备 MySQL 8，没有 `server/.env` 就按样本生成，然后执行 `npm install`、建表、写入展项和调查题，启动网站并打开 <http://localhost:3000>。黑色窗口要留着，关掉它网站就停了。下次再双击即可，不必重新下载。
+
+默认管理员（只给本机答辩，不要放到公网）：
+
+| 项目 | 值 |
+| --- | --- |
+| 用户名 | `admin` |
+| 密码 | `Suanjing-Admin-2026` |
+| 邮箱 | `admin@suanjing.local` |
+| 密保问题 | 本馆的馆名是什么 |
+| 密保答案 | 算经千年 |
+
+MySQL 怎么准备，脚本按这个顺序处理：
+
+- 电脑里已经有 MySQL 8，并且 `server/.env` 能连上：直接用。
+- 服务已安装但 root 有密码：窗口会用中文问一次。也可以事先设置环境变量 `MYSQL_ROOT_PASSWORD`。密码记在 `server/.mysql-root`，这个文件不要提交。
+- 完全没有 MySQL：从 MySQL 官网下载 8.0 免安装包到 `runtime/`（大约两百多兆，只在第一次、并且需要网络时下载），初始化一个只监听本机的数据目录。`runtime/` 不放进仓库。
+- Windows 上如果免安装版提示缺少 `VCRUNTIME140.dll`，先安装 Microsoft Visual C++ 2015–2022 运行库，再双击一次。
+
+没有把 MySQL 安装包放进仓库。MySQL 8 已经没有可以嵌进程序里的嵌入式库，官方 Windows 压缩包又太大，放进 git 以后无论克隆还是解压都会很慢。所以一键脚本优先用本机已有的 MySQL 8，没有时再下载免安装版。
+
+常见的中文报错：
+
+- 「没有找到 Node.js」：先安装 Node，勾选 Add to PATH，关掉窗口再双击。
+- 「npm install 没有成功」：检查网络后再双击，已经下过的包会接着用。
+- 「3000 端口已被别的程序占用」：关掉占用的程序，或改 `server/.env` 里的 `PORT`。
+
+只想看静态页面、不启动数据库时，解压后用浏览器打开 `index.html`。登录、留言、调查、收藏和后台会提示需要服务器；首页、发展史、人物、典籍、算盘、华容道和各条短片仍可使用。
+
+macOS 或 Linux 在解压目录执行 `sh 启动.sh`，步骤和 Windows 相同。Linux 上如果还没有 MySQL，脚本会尝试用系统包安装 `mysql-server`（需要管理员权限）。
 
 ## 页面一览
 
@@ -40,21 +79,30 @@
 ## 目录
 
 ```text
+启动.bat  启动.sh           一键检查环境、准备 MySQL 8 并打开网站
 index.html 等页面          浏览器直接打开的页面
-css/  js/  assets/        样式、脚本和图片
+css/  js/  assets/        样式、脚本、图片和演示短片
+assets/video              本馆制作的 mp4 / webm，附海报和中文字幕
 js/content-data.js        静态底稿，GitHub Pages 用它保底
 js/api.js                 探测服务器；连不上就走静态内容
 server/src                Express 路由和会话
 server/prisma             表结构、迁移和种子
 server/uploads            后台上传的图片，数据库只存 media/文件名
 server/.env.example       环境变量样本，真正的 .env 不要提交
+runtime/                  一键脚本下载的 MySQL，不提交
 ```
 
 前端不用 Vue、React 或其他打包框架。数学图形用 SVG，杨辉三角用页面上的数表，算盘和华容道用页面元素。后端是 Node.js 和 Express。数据在 MySQL 8，访问用 Prisma 5.22.0。登录状态放在 MySQL 的 `sessions` 表里，不放在浏览器的 localStorage。
 
-## 在 Windows 上运行
+## 演示短片
 
-下面以 Windows 10 或 11 为例。命令在「命令提示符」或 PowerShell 里执行。
+数学家页原来的「后续完善：人物介绍视频播放区」已经换成短片。发展史、数学经典、典籍分册、算盘和华容道也各有一条。
+
+这些都是本馆用页面上的同一套示意图画出来，再用 ffmpeg 压成的动画，片头写着「本馆制作的演示」。不是考古影像，也不是人物写真。李冶的专题仍然只用印章，短片只画圆城和「天元一」。来源记在 `assets/video/来源.txt`。没有使用需要馆长另行提供的历史录像；如果以后要换成真人口播，把 mp4 放进 `assets/video`，在后台「演示短片」里填相对地址即可。
+
+## 手动分步运行
+
+平时双击「启动.bat」即可。下面留给需要自己看每一步的时候。命令在「命令提示符」或 PowerShell 里执行。
 
 ### 1. 安装 Node.js
 

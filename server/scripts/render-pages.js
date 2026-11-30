@@ -42,6 +42,12 @@ function diagram(type) {
             + "<text x=\"124\" y=\"112\" fill=\"#8b3a32\" font-size=\"16\">弦</text>"
             + "</svg>";
     }
+    if (type === "city") {
+        return "<svg class=\"math-svg\" viewBox=\"0 0 320 280\" role=\"img\" aria-label=\"圆城示意\">"
+            + "<circle cx=\"160\" cy=\"140\" r=\"78\" fill=\"none\" stroke=\"#c6a15b\" stroke-width=\"3\"/>"
+            + "<text x=\"160\" y=\"146\" text-anchor=\"middle\" fill=\"#8b3a32\" font-size=\"20\">圆城</text>"
+            + "</svg>";
+    }
     if (type === "circle") {
         return "<svg class=\"math-svg\" viewBox=\"0 0 320 320\" role=\"img\" aria-label=\"圆内接正六边形\">"
             + "<circle cx=\"160\" cy=\"160\" r=\"120\" fill=\"none\" stroke=\"#c6a15b\" stroke-width=\"2\"/>"
@@ -151,6 +157,21 @@ function pageOf(item) {
     return null;
 }
 
+function videoFigure(item) {
+    if (!item.videoUrl) return "";
+    const mp4 = item.videoUrl;
+    const webm = mp4.replace(/\.mp4$/, ".webm");
+    const poster = mp4.replace(/\.mp4$/, "-poster.jpg");
+    const vtt = mp4.replace(/\.mp4$/, ".vtt");
+    const caption = item.videoCaption || "本馆制作的演示。";
+    return "<figure class=\"demo-video\"><video controls playsinline preload=\"metadata\" poster=\""
+        + escapeHtml(poster) + "\" data-field-src=\"videoUrl\" aria-label=\"" + escapeHtml(caption) + "\">"
+        + "<source src=\"" + escapeHtml(webm) + "\" type=\"video/webm\">"
+        + "<source src=\"" + escapeHtml(mp4) + "\" type=\"video/mp4\">"
+        + "<track kind=\"captions\" srclang=\"zh-CN\" label=\"中文\" src=\"" + escapeHtml(vtt) + "\">"
+        + "</video><figcaption data-field=\"videoCaption\">" + escapeHtml(caption) + "</figcaption></figure>";
+}
+
 function render(item) {
     const meta = pageOf(item);
     const picture = diagram(item.diagram);
@@ -187,7 +208,8 @@ function render(item) {
         + "            <div class=\"sheet-body\">\n"
         + "                <section class=\"block block-source\"><h2>史料原文</h2><p class=\"source-note\" data-field=\"sourceNote\">" + escapeHtml(item.sourceNote) + "</p><blockquote data-field=\"sourceText\">" + escapeHtml(item.sourceText) + "</blockquote></section>\n"
         + "                <section class=\"block block-modern\"><h2>现代释义</h2><div data-field=\"modernText\" data-multiline=\"1\">" + paragraphs(item.modernText) + "</div></section>\n"
-        + "                <section class=\"block block-demo\"><h2>辅助演示</h2><p data-field=\"demoNote\">" + escapeHtml(item.demoNote) + "</p></section>\n"
+        + "                <section class=\"block block-demo\"><h2>辅助演示</h2><p data-field=\"demoNote\">" + escapeHtml(item.demoNote) + "</p>"
+        + videoFigure(item) + "</section>\n"
         + "                <ul class=\"point-list\" data-field-list=\"points\">" + points(item.points) + "</ul>\n"
         + "            </div>\n"
         + "        </div>\n"
@@ -195,6 +217,7 @@ function render(item) {
         + "    <footer class=\"site-foot\"><a href=\"catalog.html\">馆藏目录</a><a href=\"board.html\">留言板</a><a href=\"survey.html\">参观调查</a></footer>\n"
         + "</main>\n"
         + "<script src=\"js/api.js\"></script>\n"
+        + "<script src=\"js/demo-videos.js\"></script>\n"
         + "<script src=\"js/ui.js\"></script>\n"
         + "<script src=\"js/nav.js\"></script>\n"
         + "<script src=\"js/entry.js\"></script>\n"

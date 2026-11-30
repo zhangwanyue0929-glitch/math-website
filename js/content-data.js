@@ -125,7 +125,7 @@
             demoHref: "era-songyuan.html",
             pageUrl: "person-liye.html",
             points: "天元术\n《测圆海镜》（1248）\n《益古演段》（1259）",
-            diagram: "circle",
+            diagram: "city",
             sortOrder: 6
         },
         {
@@ -422,6 +422,51 @@
             options: ["更多可核对的算题", "更多人物专题", "练习与自测", "维持现在的规模"]
         }
     ];
+
+    var videoCaptions = {
+        geyuan: "本馆制作的演示。圆内接正多边形从 6 边逐次加倍到 96 边。旁边的圆周率用现代公式估算，只为看出误差变小。这不是刘徽的算筹原图，也不是已经失传的《缀术》。",
+        gougu: "本馆制作的演示。勾变化时，弦长按勾股关系跟着变。图形是本馆画的，不是《周髀算经》或《九章算术》的书影。",
+        yanghui: "本馆制作的演示。每一数由肩上左右两数相加得到。杨辉写明此术贾宪已用。本片不是宋版书影，也不把这张表说成杨辉的发明。",
+        suanpan: "本馆制作的演示。上珠一颗当五，下珠一颗当一，靠梁才计数。短片里依次拨出 3、8，再进位成 10。算盘晚于算筹，不是汉代算经里的工具。",
+        dayan: "本馆制作的演示。四个格子只标出《数书九章》术文里的右上、右下、左上、左下。这不是一道大衍题的完整演算。",
+        siyuan: "本馆制作的演示。天、地、人、物四个方位用来记住四元的名称。筹算的真实布式比这张图密。本片不是《四元玉鉴》的版式。",
+        rods: "本馆制作的演示。个位用纵式、十位用横式，画面上是二十三。这不是出土算筹的照片。",
+        haidao: "本馆制作的演示。两根表遥望海岛，帮助看前表、后表和视线。比例是为了放进画面，不是按一百二十三步画的实测图。",
+        tianyuan: "本馆制作的演示。圆城和“天元一”只说明李冶用天元表示未知数。没有使用想象画像，也不是金元刻本上的插图。",
+        huarong: "本馆制作的演示。华容道是滑块益智游戏：棋子滑进空格。它不是任何一部算经的题目，画面上也不是历史肖像。"
+    };
+    var videoOf = {
+        "MATHEMATICIAN:zuchongzhi": "geyuan",
+        "MATHEMATICIAN:liuhui": "geyuan",
+        "MATHEMATICIAN:yanghui": "yanghui",
+        "MATHEMATICIAN:qinjiushao": "dayan",
+        "MATHEMATICIAN:zhushijie": "siyuan",
+        "MATHEMATICIAN:liye": "tianyuan",
+        "ERA:xia": "rods",
+        "ERA:han": "gougu",
+        "ERA:wei": "geyuan",
+        "ERA:nanbei": "geyuan",
+        "ERA:songyuan": "siyuan",
+        "CLASSIC:zhoubi": "gougu",
+        "CLASSIC:jiuzhang": "gougu",
+        "CLASSIC:haidao": "haidao",
+        "CLASSIC:shushu": "dayan",
+        "CLASSIC:siyuan": "siyuan",
+        "EXHIBIT:gougu": "gougu",
+        "EXHIBIT:yanghui": "yanghui",
+        "EXHIBIT:circle": "geyuan",
+        "EXHIBIT:abacus": "suanpan",
+        "EXHIBIT:puzzle": "huarong"
+    };
+    items.forEach(function (item) {
+        var clip = videoOf[item.kind + ":" + item.slug];
+        if (!clip) return;
+        item.videoUrl = "assets/video/" + clip + ".mp4";
+        item.videoCaption = videoCaptions[clip];
+        if (item.demoNote.indexOf("下方短片") === -1) {
+            item.demoNote = item.demoNote.replace(/\s*$/, "") + "下方短片由本馆制作，用来看清这个过程，不是古籍影像，也不是人物写真。";
+        }
+    });
 
     return {
         items: items,
