@@ -8,4 +8,4 @@ if ! command -v node >/dev/null 2>&1; then
     echo ""
     exit 1
 fi
-exec node server/scripts/bootstrap.js
+exec node tools/bootstrap.js

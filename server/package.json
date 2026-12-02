@@ -8,10 +8,10 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "postinstall": "prisma generate",
-    "migrate": "prisma migrate deploy",
+    "migrate": "prisma db push",
     "seed": "node prisma/seed.js",
-    "setup": "prisma migrate deploy && node prisma/seed.js",
-    "render-pages": "node scripts/render-pages.js"
+    "setup": "prisma db push && node prisma/seed.js",
+    "render-pages": "node ../tools/render-pages.js"
   },
   "engines": {
     "node": ">=18"

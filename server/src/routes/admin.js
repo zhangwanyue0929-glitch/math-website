@@ -9,8 +9,9 @@ const crypto = require("crypto");
 const multer = require("multer");
 const { prisma } = require("../db");
 const {
-    cleanText, pageQuery, paged, publicUser, publicContent,
-    kindFromParam, isSlug, safeAssetUrl, safeMediaUrl, safePageUrl
+    cleanText, pageQuery, paged, publicUser, publicContent, publicMessage,
+    kindFromParam, isSlug, safeAssetUrl, safeMediaUrl, safePageUrl,
+    idParam, countChoices
 } = require("../lib/http");
 const { asyncRoute, requireAdmin } = require("../middleware/security");
 
@@ -30,58 +31,52 @@ function imageExt(buffer) {
     return "";
 }
 
-function readContentBody(body, partial) {
+function readContentBody(body) {
     const data = {};
-    if (!partial || body.kind !== undefined || body.slug !== undefined) {
-        const kind = kindFromParam(body.kind);
-        if (!kind) return { error: "展项类别不正确。" };
-        if (!isSlug(body.slug)) return { error: "编号只能用小写字母、数字和短横线。" };
-        data.kind = kind;
-        data.slug = body.slug;
-    }
+    const kind = kindFromParam(body.kind);
+    if (!kind) return { error: "展项类别不正确。" };
+    if (!isSlug(body.slug)) return { error: "编号只能用小写字母、数字和短横线。" };
+    data.kind = kind;
+    data.slug = body.slug;
     function take(key, max, required) {
-        if (partial && body[key] === undefined) return;
         const value = cleanText(body[key], max);
         if (required && !value) return key;
         data[key] = value;
         return "";
     }
-    const missing = take("title", 40, !partial) || take("subtitle", 80, false)
-        || take("summary", 500, !partial) || take("sourceNote", 200, false)
-        || take("sourceText", 2000, !partial) || take("modernText", 4000, !partial)
-        || take("demoNote", 1000, !partial) || take("imageCaption", 120, false)
+    const missing = take("title", 40, true) || take("subtitle", 80, false)
+        || take("summary", 500, true) || take("sourceNote", 200, false)
+        || take("sourceText", 2000, true) || take("modernText", 4000, true)
+        || take("demoNote", 1000, true) || take("imageCaption", 120, false)
         || take("videoCaption", 200, false)
-        || take("points", 800, false) || take("diagram", 20, false);
+        || take("points", 800, false);
     if (missing) return { error: "请把展项标题和三段说明填写完整。" };
-    if (!partial || body.videoUrl !== undefined) {
-        const videoUrl = safeMediaUrl(body.videoUrl);
-        if (videoUrl === null) return { error: "短片地址只能填写馆内 assets 或 media 下的 mp4、webm。" };
-        data.videoUrl = videoUrl;
-    }
-    if (!partial || body.imageUrl !== undefined) {
-        const imageUrl = safeAssetUrl(body.imageUrl);
-        if (imageUrl === null) return { error: "图片地址只能填写馆内 assets 或 media 下的图片。" };
-        data.imageUrl = imageUrl;
-    }
-    if (!partial || body.demoHref !== undefined) {
-        const demoHref = safePageUrl(body.demoHref);
-        if (demoHref === null) return { error: "演示链接必须是站内 html 页面。" };
-        data.demoHref = demoHref;
-    }
-    if (!partial || body.pageUrl !== undefined) {
-        const pageUrl = safePageUrl(body.pageUrl);
-        if (pageUrl === null) return { error: "页面地址必须是站内 html 页面。" };
-        data.pageUrl = pageUrl;
-    }
-    if (!partial || body.sortOrder !== undefined) {
-        const sortOrder = parseInt(body.sortOrder, 10);
-        data.sortOrder = Number.isFinite(sortOrder) ? sortOrder : 0;
-    }
-    if (!partial || body.published !== undefined) {
-        data.published = Boolean(body.published);
-    }
-    if (data.diagram && !/^[a-z]{0,20}$/.test(data.diagram)) data.diagram = "";
+    const videoUrl = safeMediaUrl(body.videoUrl);
+    if (videoUrl === null) return { error: "短片地址只能填写馆内 assets 或 media 下的 mp4、webm。" };
+    data.videoUrl = videoUrl;
+    const imageUrl = safeAssetUrl(body.imageUrl);
+    if (imageUrl === null) return { error: "图片地址只能填写馆内 assets 或 media 下的图片。" };
+    data.imageUrl = imageUrl;
+    const demoHref = safePageUrl(body.demoHref);
+    if (demoHref === null) return { error: "演示链接必须是站内 html 页面。" };
+    data.demoHref = demoHref;
+    const pageUrl = safePageUrl(body.pageUrl);
+    if (pageUrl === null) return { error: "页面地址必须是站内 html 页面。" };
+    data.pageUrl = pageUrl;
+    const sortOrder = parseInt(body.sortOrder, 10);
+    data.sortOrder = Number.isFinite(sortOrder) ? sortOrder : 0;
+    data.published = Boolean(body.published);
     return { data: data };
+}
+
+function writeLog(req, action, target) {
+    return prisma.adminLog.create({
+        data: {
+            adminId: req.user.id,
+            action: action,
+            target: cleanText(target, 120)
+        }
+    });
 }
 
 router.get("/users", asyncRoute(async function (req, res) {
@@ -99,7 +94,8 @@ router.get("/users", asyncRoute(async function (req, res) {
 }));
 
 router.patch("/users/:id", asyncRoute(async function (req, res) {
-    const id = parseInt(req.params.id, 10);
+    const id = idParam(req.params.id);
+    if (!id) return res.status(404).json({ error: "没有这个用户。" });
     const user = await prisma.user.findUnique({ where: { id: id } });
     if (!user) return res.status(404).json({ error: "没有这个用户。" });
     const data = {};
@@ -116,6 +112,13 @@ router.patch("/users/:id", asyncRoute(async function (req, res) {
         if (admins <= 1) return res.status(400).json({ error: "至少保留一名可用的管理员。" });
     }
     const saved = await prisma.user.update({ where: { id: id }, data: data });
+    let action = "修改用户";
+    if (data.role && data.role !== user.role) {
+        action = data.role === "ADMIN" ? "设为管理员" : "降为用户";
+    } else if (data.disabled !== undefined && data.disabled !== user.disabled) {
+        action = data.disabled ? "停用用户" : "启用用户";
+    }
+    await writeLog(req, action, user.username);
     res.json({ user: publicUser(saved) });
 }));
 
@@ -132,25 +135,17 @@ router.get("/messages", asyncRoute(async function (req, res) {
     const total = await prisma.message.count({ where: where });
     const rows = await prisma.message.findMany({
         where: where,
-        include: { user: true },
+        include: { user: true, exhibit: true },
         orderBy: { createdAt: "desc" },
         skip: paging.skip,
         take: paging.pageSize
     });
-    res.json(paged(rows.map(function (row) {
-        return {
-            id: row.id,
-            content: row.content,
-            reply: row.reply,
-            status: row.status,
-            createdAt: row.createdAt,
-            author: row.user.username
-        };
-    }), total, paging.page, paging.pageSize));
+    res.json(paged(rows.map(publicMessage), total, paging.page, paging.pageSize));
 }));
 
 router.post("/messages/:id/moderate", asyncRoute(async function (req, res) {
-    const id = parseInt(req.params.id, 10);
+    const id = idParam(req.params.id);
+    if (!id) return res.status(404).json({ error: "没有这条留言。" });
     const status = req.body.status;
     if (["APPROVED", "REJECTED", "PENDING"].indexOf(status) === -1) {
         return res.status(400).json({ error: "审核状态不正确。" });
@@ -161,18 +156,10 @@ router.post("/messages/:id/moderate", asyncRoute(async function (req, res) {
     const saved = await prisma.message.update({
         where: { id: id },
         data: { status: status, reply: reply, reviewedAt: new Date() },
-        include: { user: true }
+        include: { user: true, exhibit: true }
     });
-    res.json({
-        message: {
-            id: saved.id,
-            content: saved.content,
-            reply: saved.reply,
-            status: saved.status,
-            createdAt: saved.createdAt,
-            author: saved.user.username
-        }
-    });
+    await writeLog(req, "审核留言", "#" + id + " " + status);
+    res.json({ message: publicMessage(saved) });
 }));
 
 router.get("/content", asyncRoute(async function (req, res) {
@@ -194,10 +181,11 @@ router.get("/content", asyncRoute(async function (req, res) {
 }));
 
 router.post("/content", asyncRoute(async function (req, res) {
-    const parsed = readContentBody(req.body, false);
+    const parsed = readContentBody(req.body);
     if (parsed.error) return res.status(400).json({ error: parsed.error });
     try {
         const item = await prisma.contentItem.create({ data: parsed.data });
+        await writeLog(req, "新建展项", item.title);
         res.status(201).json({ item: publicContent(item) });
     } catch (error) {
         if (error.code === "P2002") return res.status(409).json({ error: "同一类别下已有这个编号。" });
@@ -206,13 +194,19 @@ router.post("/content", asyncRoute(async function (req, res) {
 }));
 
 router.put("/content/:id", asyncRoute(async function (req, res) {
-    const id = parseInt(req.params.id, 10);
+    const id = idParam(req.params.id);
+    if (!id) return res.status(404).json({ error: "没有这条展项。" });
     const existing = await prisma.contentItem.findUnique({ where: { id: id } });
     if (!existing) return res.status(404).json({ error: "没有这条展项。" });
-    const parsed = readContentBody(req.body, false);
+    const parsed = readContentBody(req.body);
     if (parsed.error) return res.status(400).json({ error: parsed.error });
     try {
         const item = await prisma.contentItem.update({ where: { id: id }, data: parsed.data });
+        let action = "修改展项";
+        if (existing.published !== item.published) {
+            action = item.published ? "公开展项" : "隐藏展项";
+        }
+        await writeLog(req, action, item.title);
         res.json({ item: publicContent(item) });
     } catch (error) {
         if (error.code === "P2002") return res.status(409).json({ error: "同一类别下已有这个编号。" });
@@ -239,12 +233,7 @@ router.get("/survey", asyncRoute(async function (req, res) {
     res.json({
         questions: questions.map(function (question) {
             const options = JSON.parse(question.options);
-            const counts = {};
-            options.forEach(function (option) { counts[option] = 0; });
-            question.answers.forEach(function (answer) {
-                if (counts[answer.choice] === undefined) counts[answer.choice] = 0;
-                counts[answer.choice] += 1;
-            });
+            const counts = countChoices(options, question.answers);
             return {
                 id: question.id,
                 prompt: question.prompt,
@@ -257,8 +246,29 @@ router.get("/survey", asyncRoute(async function (req, res) {
     });
 }));
 
+router.get("/logs", asyncRoute(async function (req, res) {
+    const paging = pageQuery(req.query, 10);
+    const total = await prisma.adminLog.count();
+    const rows = await prisma.adminLog.findMany({
+        orderBy: { createdAt: "desc" },
+        include: { admin: true },
+        skip: paging.skip,
+        take: paging.pageSize
+    });
+    res.json(paged(rows.map(function (row) {
+        return {
+            id: row.id,
+            action: row.action,
+            target: row.target,
+            createdAt: row.createdAt,
+            admin: row.admin.username
+        };
+    }), total, paging.page, paging.pageSize));
+}));
+
 router.put("/survey/:id", asyncRoute(async function (req, res) {
-    const id = parseInt(req.params.id, 10);
+    const id = idParam(req.params.id);
+    if (!id) return res.status(404).json({ error: "没有这道题。" });
     const existing = await prisma.surveyQuestion.findUnique({ where: { id: id } });
     if (!existing) return res.status(404).json({ error: "没有这道题。" });
     const prompt = cleanText(req.body.prompt, 120);

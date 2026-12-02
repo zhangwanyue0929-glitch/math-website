@@ -197,23 +197,31 @@
 
         function draw() {
             container.innerHTML = "";
+            var table = document.createElement("table");
+            table.className = "pascal-table";
+            var caption = document.createElement("caption");
+            caption.textContent = "开方作法本源";
+            table.appendChild(caption);
             var prev = [];
             var i;
             var j;
             for (i = 0; i < rows; i += 1) {
-                var row = document.createElement("div");
-                row.className = "pascal-row";
+                var tr = document.createElement("tr");
+                var pad = rows - 1 - i;
+                for (j = 0; j < pad; j += 1) tr.appendChild(document.createElement("td"));
                 var current = [];
                 for (j = 0; j <= i; j += 1) {
                     var value = (j === 0 || j === i) ? 1 : prev[j - 1] + prev[j];
                     current.push(value);
-                    var cell = document.createElement("span");
+                    var cell = document.createElement("td");
                     cell.textContent = String(value);
-                    row.appendChild(cell);
+                    tr.appendChild(cell);
                 }
+                for (j = 0; j < pad; j += 1) tr.appendChild(document.createElement("td"));
                 prev = current;
-                container.appendChild(row);
+                table.appendChild(tr);
             }
+            container.appendChild(table);
             rowText.textContent = "当前 " + rows + " 行";
         }
 

@@ -1,8 +1,8 @@
 /**
  * 画出本馆自己的演示短片，再用 ffmpeg 压成 mp4 / webm。
  * 画面是动画，不是历史影像，也不是人物写真。
- * 用法：在仓库根目录执行  node server/scripts/render-demos.js
- * 只重做一条时： node server/scripts/render-demos.js geyuan
+ * 用法：在仓库根目录执行  node tools/render-demos.js
+ * 只重做一条时： node tools/render-demos.js geyuan
  */
 const fs = require("fs");
 const os = require("os");
@@ -12,7 +12,7 @@ const { spawnSync } = require("child_process");
 const W = 640;
 const H = 360;
 const FPS = 12;
-const OUT = path.join(__dirname, "..", "..", "assets", "video");
+const OUT = path.join(__dirname, "..", "assets", "video");
 
 const PAPER = [247, 236, 208];
 const BAND = [232, 214, 176];
@@ -680,17 +680,7 @@ function main() {
         process.exit(1);
     }
     chosen.forEach(function (scene) { renderScene(scene, font); });
-    const catalog = SCENES.map(function (scene) {
-        return {
-            id: scene.id,
-            title: scene.title,
-            file: "assets/video/" + scene.id + ".mp4",
-            caption: scene.caption,
-            source: "本馆用页面上的同一套示意画出来，再用 ffmpeg 压片。不是史料影像。"
-        };
-    });
-    fs.writeFileSync(path.join(OUT, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n", "utf8");
-    console.log("演示短片已放到 assets/video。");
+    console.log("演示短片已放到 assets/video。说明见 assets/video/来源.txt。");
 }
 
 main();

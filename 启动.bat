@@ -4,7 +4,7 @@ cd /d "%~dp0"
 title 算经千年
 where node >nul 2>&1
 if errorlevel 1 goto NONODE
-node server\scripts\bootstrap.js
+node tools\bootstrap.js
 if errorlevel 1 goto FAIL
 exit /b 0
 

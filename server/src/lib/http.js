@@ -93,6 +93,35 @@ function publicUser(user) {
     };
 }
 
+function idParam(value) {
+    if (!/^\d+$/.test(String(value || ""))) return null;
+    const id = parseInt(value, 10);
+    if (!id || id < 1) return null;
+    return id;
+}
+
+function countChoices(options, answers) {
+    const counts = {};
+    options.forEach(function (option) { counts[option] = 0; });
+    (answers || []).forEach(function (answer) {
+        if (counts[answer.choice] === undefined) counts[answer.choice] = 0;
+        counts[answer.choice] += 1;
+    });
+    return counts;
+}
+
+function publicMessage(row) {
+    return {
+        id: row.id,
+        content: row.content,
+        reply: row.reply,
+        status: row.status,
+        createdAt: row.createdAt,
+        author: row.user ? row.user.username : "",
+        exhibit: row.exhibit && row.exhibit.title ? row.exhibit.title : ""
+    };
+}
+
 function publicContent(item) {
     return {
         id: item.id,
@@ -112,7 +141,6 @@ function publicContent(item) {
         demoHref: item.demoHref,
         pageUrl: item.pageUrl,
         points: item.points,
-        diagram: item.diagram,
         sortOrder: item.sortOrder,
         published: item.published,
         updatedAt: item.updatedAt
@@ -132,6 +160,9 @@ module.exports = {
     safePageUrl: safePageUrl,
     pageQuery: pageQuery,
     paged: paged,
+    idParam: idParam,
+    countChoices: countChoices,
     publicUser: publicUser,
-    publicContent: publicContent
+    publicContent: publicContent,
+    publicMessage: publicMessage
 };

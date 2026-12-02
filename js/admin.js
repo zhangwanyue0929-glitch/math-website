@@ -27,7 +27,7 @@
 
         function fill(item) {
             editing.value = item ? String(item.id) : "";
-            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
+            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "sortOrder"].forEach(function (name) {
                 var field = form.elements[name];
                 if (!field) return;
                 if (!item) {
@@ -91,7 +91,7 @@
         form.addEventListener("submit", function (event) {
             event.preventDefault();
             var payload = {};
-            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "diagram", "sortOrder"].forEach(function (name) {
+            ["kind", "slug", "title", "subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "imageUrl", "imageCaption", "videoUrl", "videoCaption", "demoHref", "pageUrl", "points", "sortOrder"].forEach(function (name) {
                 payload[name] = form.elements[name].value.trim();
             });
             payload.published = form.elements.published.checked;
@@ -119,7 +119,8 @@
                 if (!data.items.length) box.appendChild(SuanjingUI.el("p", "", "这一页没有留言。"));
                 data.items.forEach(function (item) {
                     var card = SuanjingUI.el("article", "message-card");
-                    card.appendChild(SuanjingUI.el("span", "tag", (SuanjingUI.statusLabel[item.status] || item.status) + " · " + item.author));
+                    var where = item.exhibit ? item.exhibit : "全馆留言板";
+                    card.appendChild(SuanjingUI.el("span", "tag", (SuanjingUI.statusLabel[item.status] || item.status) + " · " + item.author + " · " + where));
                     card.appendChild(SuanjingUI.el("p", "", item.content));
                     var reply = document.createElement("textarea");
                     reply.value = item.reply || "";
@@ -199,6 +200,35 @@
         load();
     }
 
+    function bootLogs() {
+        var pageNo = 1;
+        function load() {
+            SuanjingAPI.request("admin/logs?page=" + pageNo + "&pageSize=10").then(function (data) {
+                var body = document.querySelector("#logTable tbody");
+                SuanjingUI.clear(body);
+                if (!data.items.length) {
+                    var empty = document.createElement("tr");
+                    var cell = SuanjingUI.el("td", "", "还没有操作记录。");
+                    cell.colSpan = 4;
+                    empty.appendChild(cell);
+                    body.appendChild(empty);
+                }
+                data.items.forEach(function (item) {
+                    var row = document.createElement("tr");
+                    [SuanjingUI.formatTime(item.createdAt), item.admin, item.action, item.target].forEach(function (text) {
+                        row.appendChild(SuanjingUI.el("td", "", text));
+                    });
+                    body.appendChild(row);
+                });
+                SuanjingUI.pager(document.getElementById("logPager"), data.page, data.totalPages, function (next) {
+                    pageNo = next;
+                    load();
+                });
+            }).catch(function (error) { SuanjingUI.offlineNotice(notice, error.message); });
+        }
+        load();
+    }
+
     function bootSurvey() {
         SuanjingAPI.request("admin/survey").then(function (data) {
             var box = document.getElementById("surveyAdmin");
@@ -239,5 +269,6 @@
         if (page === "messages") bootMessages();
         if (page === "users") bootUsers();
         if (page === "survey") bootSurvey();
+        if (page === "logs") bootLogs();
     });
 })();

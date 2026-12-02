@@ -73,7 +73,6 @@ async function main() {
                 demoHref: item.demoHref,
                 pageUrl: item.pageUrl,
                 points: item.points,
-                diagram: item.diagram === "none" ? "" : item.diagram,
                 sortOrder: item.sortOrder,
                 published: true
             }

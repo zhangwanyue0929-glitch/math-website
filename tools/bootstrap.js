@@ -7,6 +7,7 @@
  * MySQL 8 也没有可以嵌进网页的嵌入式库。
  * 所以这里先用电脑上已经装好的 MySQL 8；确实没有时，再下载官方免安装包到 runtime/（不提交）。
  */
+const crypto = require("crypto");
 const fs = require("fs");
 const net = require("net");
 const os = require("os");
@@ -14,11 +15,12 @@ const path = require("path");
 const readline = require("readline");
 const { spawn, spawnSync } = require("child_process");
 
-const ROOT = path.resolve(__dirname, "..", "..");
+const ROOT = path.resolve(__dirname, "..");
 const SERVER = path.join(ROOT, "server");
 const ENV_PATH = path.join(SERVER, ".env");
 const ENV_EXAMPLE = path.join(SERVER, ".env.example");
 const ROOT_PASS_FILE = path.join(SERVER, ".mysql-root");
+const ADMIN_PASS_FILE = path.join(SERVER, ".admin-password");
 const RUNTIME = path.join(ROOT, "runtime");
 const DB_NAME = "suanjing";
 const DB_USER = "suanjing";
@@ -536,6 +538,23 @@ async function waitHealth(port) {
     return false;
 }
 
+function ensureAdminPassword() {
+    let password = "";
+    if (exists(ADMIN_PASS_FILE)) {
+        password = fs.readFileSync(ADMIN_PASS_FILE, "utf8").trim().split(/\r?\n/)[0];
+    }
+    const strong = password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
+    let created = "";
+    if (!strong) {
+        password = "Sj" + crypto.randomBytes(6).toString("hex") + "9a";
+        fs.writeFileSync(ADMIN_PASS_FILE, password + "\n", { mode: 0o600 });
+        created = password;
+    }
+    writeEnvValue(ENV_PATH, "SEED_ADMIN_PASSWORD", password);
+    process.env.SEED_ADMIN_PASSWORD = password;
+    return created;
+}
+
 async function main() {
     if (nodeMajor() < 18) {
         fail("需要 Node.js 18 或更高版本。当前是 " + process.versions.node + "。\n请到 https://nodejs.org/zh-cn 安装，并勾选 Add to PATH。");
@@ -573,10 +592,12 @@ async function main() {
         fail("npm install 没有成功。请检查网络后重新双击。已经下载过的包会接着用。");
     }
 
-    say("正在建表……");
+    const freshPassword = ensureAdminPassword();
+
+    say("正在按 schema.prisma 同步数据表（不使用影子库）……");
     const prisma = path.join(SERVER, "node_modules", "prisma", "build", "index.js");
-    const migrated = run(process.execPath, [prisma, "migrate", "deploy"], { cwd: SERVER });
-    if (migrated.status !== 0) {
+    const pushed = run(process.execPath, [prisma, "db", "push", "--accept-data-loss"], { cwd: SERVER });
+    if (pushed.status !== 0) {
         fail("建表失败。请确认 MySQL 已启动，并且 server/.env 里的 DATABASE_URL 可以连上。");
     }
 
@@ -607,7 +628,11 @@ async function main() {
     }
     const url = "http://localhost:" + webPort;
     say("已启动： " + url);
-    say("默认管理员：admin    密码：Suanjing-Admin-2026");
+    say("管理员用户名是 admin。密码写在 server/.admin-password，不要把这个文件提交到仓库。");
+    if (freshPassword) {
+        say("这是第一次生成密码，窗口里只显示这一次：");
+        console.log(freshPassword);
+    }
     say("关闭这个窗口就会停止网站。下次再双击即可，不必重新下载。");
     openBrowser(url);
 }

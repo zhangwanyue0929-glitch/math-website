@@ -2,7 +2,18 @@
  * 本地接口自测。先另开一个终端运行 npm start，再执行 node scripts/smoke.js。
  * 会注册一个临时用户，不删除数据库里的展项。
  */
+require("../src/load-env");
+const fs = require("fs");
+const path = require("path");
 const base = process.env.BASE || "http://127.0.0.1:3000";
+
+function adminPassword() {
+    if (process.env.SEED_ADMIN_PASSWORD && process.env.SEED_ADMIN_PASSWORD.length >= 8) {
+        return process.env.SEED_ADMIN_PASSWORD;
+    }
+    const file = path.join(__dirname, "..", ".admin-password");
+    return fs.readFileSync(file, "utf8").trim();
+}
 let cookie = "";
 
 function storeCookies(res) {
@@ -117,7 +128,7 @@ async function main() {
         csrf: csrf,
         body: {
             username: process.env.SEED_ADMIN_USERNAME || "admin",
-            password: process.env.SEED_ADMIN_PASSWORD || "Suanjing-Admin-2026"
+            password: adminPassword()
         }
     });
     csrf = admin.csrfToken;
@@ -173,6 +184,73 @@ async function main() {
         rejected = error.status === 400;
     }
     if (!rejected) throw new Error("非法用户名没有被拒绝");
+
+    let missingUser = false;
+    try {
+        await api("/api/admin/users/abc", { method: "PATCH", csrf: csrf, body: { disabled: true } });
+    } catch (error) {
+        missingUser = error.status === 404;
+    }
+    if (!missingUser) throw new Error("非法用户编号没有返回 404");
+
+    const logs = await api("/api/admin/logs?pageSize=10");
+    if (!logs.items.length) throw new Error("管理员日志是空的");
+
+    await api("/api/auth/logout", { method: "POST", csrf: csrf, body: {} });
+    csrf = (await api("/api/csrf")).csrfToken;
+    const userLogin = await api("/api/auth/login", {
+        method: "POST",
+        csrf: csrf,
+        body: { username: username, password: nextPassword }
+    });
+    csrf = userLogin.csrfToken;
+
+    const changedPassword = nextPassword + "Z";
+    await api("/api/me/password", {
+        method: "POST",
+        csrf: csrf,
+        body: { oldPassword: nextPassword, newPassword: changedPassword }
+    });
+    await api("/api/favourites", {
+        method: "POST",
+        csrf: csrf,
+        body: { kind: "mathematician", slug: "liuhui" }
+    });
+    const favs = await api("/api/favourites");
+    if (favs.items.some(function (item) { return item.slug === "liuhui"; })) {
+        throw new Error("取消收藏没有生效");
+    }
+
+    await api("/api/messages", {
+        method: "POST",
+        csrf: csrf,
+        body: { content: "写在刘徽专题下的留言", kind: "mathematician", slug: "liuhui" }
+    });
+    const exhibitBoard = await api("/api/messages?kind=mathematician&slug=liuhui&pageSize=20");
+    if (exhibitBoard.items.length) throw new Error("未审核的展项留言被公开了");
+    const general = await api("/api/messages?pageSize=20");
+    if (general.items.some(function (item) { return item.content.indexOf("刘徽专题") !== -1; })) {
+        throw new Error("展项留言混进了全馆留言板");
+    }
+
+    const progress = await api("/api/records/progress");
+    if (progress.visited < 1 || progress.total < 15) throw new Error("参观进度不正确");
+    const puzzle = await api("/api/me/puzzle", { method: "POST", csrf: csrf, body: { moves: 40 } });
+    if (puzzle.best !== 40) throw new Error("华容道步数没有保存");
+    const worse = await api("/api/me/puzzle", { method: "POST", csrf: csrf, body: { moves: 80 } });
+    if (worse.best !== 40 || worse.improved) throw new Error("更差的步数覆盖了记录");
+
+    await api("/api/auth/logout", { method: "POST", csrf: csrf, body: {} });
+    let guestBlocked = false;
+    try {
+        await api("/api/me/password", {
+            method: "POST",
+            body: { oldPassword: "x", newPassword: "abcdefg1" }
+        });
+    } catch (error) {
+        guestBlocked = error.status === 401 || error.status === 403;
+    }
+    if (!guestBlocked) throw new Error("游客不该能改密码");
 
     console.log("自测通过。临时用户：" + username);
 }

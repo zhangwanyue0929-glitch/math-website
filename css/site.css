@@ -79,7 +79,6 @@ select,
 }
 
 .sheet-actions,
-.toolbar,
 .pager,
 .tabs {
     display: flex;
@@ -522,6 +521,26 @@ table.data th {
 
 .hall-extra a {
     color: var(--red);
+}
+
+.exhibit-comments {
+    margin-top: 28px;
+}
+
+.exhibit-comments h2 {
+    color: var(--red);
+    font-size: 28px;
+    letter-spacing: 0.06em;
+}
+
+.record-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.record-row .record-card {
+    flex: 1;
 }
 
 .demo-video {

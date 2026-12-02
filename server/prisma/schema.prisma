@@ -40,10 +40,12 @@ model User {
   securityAnswerHash String         @db.VarChar(100)
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
+  puzzleBest         Int?
   messages           Message[]
   favourites         Favourite[]
   surveyAnswers      SurveyAnswer[]
   records            VisitRecord[]
+  adminLogs          AdminLog[]
 
   @@map("users")
 }
@@ -77,13 +79,13 @@ model ContentItem {
   demoHref     String      @default("") @db.VarChar(160)
   pageUrl      String      @default("") @db.VarChar(160)
   points       String      @default("") @db.VarChar(800)
-  diagram      String      @default("") @db.VarChar(20)
   sortOrder    Int         @default(0)
   published    Boolean     @default(true)
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   favourites   Favourite[]
   records      VisitRecord[]
+  messages     Message[]
 
   @@unique([kind, slug])
   @@index([kind, published, sortOrder])
@@ -98,11 +100,28 @@ model Message {
   reply      String        @default("") @db.VarChar(500)
   createdAt  DateTime      @default(now())
   reviewedAt DateTime?
+  /// 为空表示全馆留言板；有值表示某一条展项下的留言。
+  contentId  Int?
   user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exhibit    ContentItem?  @relation(fields: [contentId], references: [id], onDelete: SetNull)
 
   @@index([status, createdAt])
   @@index([userId, createdAt])
+  @@index([contentId, status, createdAt])
   @@map("messages")
+}
+
+/// 管理员写操作的流水。只有一层管理员，这里不区分更细的角色。
+model AdminLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int
+  action    String   @db.VarChar(40)
+  target    String   @default("") @db.VarChar(120)
+  createdAt DateTime @default(now())
+  admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@map("admin_logs")
 }
 
 model SurveyQuestion {

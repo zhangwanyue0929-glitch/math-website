@@ -5,11 +5,12 @@
  */
 const { Store } = require("express-session");
 const { prisma } = require("./db");
+const { SESSION_MS } = require("./lib/constants");
 
 function expiresOf(sess) {
     const raw = sess && sess.cookie && sess.cookie.expires;
-    const date = raw ? new Date(raw) : new Date(Date.now() + 7 * 24 * 3600 * 1000);
-    return Number.isNaN(date.getTime()) ? new Date(Date.now() + 7 * 24 * 3600 * 1000) : date;
+    const date = raw ? new Date(raw) : new Date(Date.now() + SESSION_MS);
+    return Number.isNaN(date.getTime()) ? new Date(Date.now() + SESSION_MS) : date;
 }
 
 class PrismaSessionStore extends Store {

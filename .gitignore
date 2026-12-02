@@ -1,6 +1,7 @@
 server/node_modules/
 server/.env
 server/.mysql-root
+server/.admin-password
 server/uploads/*
 !server/uploads/.gitkeep
 runtime/

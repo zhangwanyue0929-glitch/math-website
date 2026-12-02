@@ -25,6 +25,16 @@ router.post("/", requireLogin, asyncRoute(async function (req, res) {
     res.status(201).json({ ok: true });
 }));
 
+router.get("/progress", requireLogin, asyncRoute(async function (req, res) {
+    const rows = await prisma.visitRecord.findMany({
+        where: { userId: req.user.id },
+        distinct: ["contentId"],
+        select: { contentId: true }
+    });
+    const total = await prisma.contentItem.count({ where: { published: true } });
+    res.json({ visited: rows.length, total: total });
+}));
+
 router.get("/", requireLogin, asyncRoute(async function (req, res) {
     const paging = pageQuery(req.query, 8);
     const where = { userId: req.user.id };

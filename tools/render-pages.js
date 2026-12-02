@@ -1,13 +1,13 @@
 /**
  * 按 js/content-data.js 生成人物、分期和典籍的二级页面。
  * 生成结果提交到仓库，GitHub Pages 不运行 Node 也能打开。
- * 用法：在 server 目录执行 npm run render-pages
+ * 用法：在仓库根目录执行 node tools/render-pages.js
  */
 const fs = require("fs");
 const path = require("path");
-const content = require("../../js/content-data");
+const content = require("../js/content-data");
 
-const root = path.join(__dirname, "..", "..");
+const root = path.join(__dirname, "..");
 
 function escapeHtml(value) {
     return String(value == null ? "" : value)
@@ -214,6 +214,7 @@ function render(item) {
         + "            </div>\n"
         + "        </div>\n"
         + "    </article>\n"
+        + "    <div id=\"exhibitComments\" data-kind=\"" + item.kind.toLowerCase() + "\" data-slug=\"" + escapeHtml(item.slug) + "\"></div>\n"
         + "    <footer class=\"site-foot\"><a href=\"catalog.html\">馆藏目录</a><a href=\"board.html\">留言板</a><a href=\"survey.html\">参观调查</a></footer>\n"
         + "</main>\n"
         + "<script src=\"js/api.js\"></script>\n"
@@ -221,7 +222,7 @@ function render(item) {
         + "<script src=\"js/ui.js\"></script>\n"
         + "<script src=\"js/nav.js\"></script>\n"
         + "<script src=\"js/entry.js\"></script>\n"
-        + "<script src=\"js/particle.js\"></script>\n"
+        + "<script src=\"js/comments.js\"></script>\n"
         + "</body>\n</html>\n";
 }
 

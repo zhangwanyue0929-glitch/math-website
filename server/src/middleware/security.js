@@ -1,8 +1,9 @@
 const crypto = require("crypto");
 const { prisma } = require("../db");
 
-function issueCsrf(req) {
-    if (!req.session.csrfToken) {
+// rotate 为 true 时强制换一个新令牌。登录成功后会话编号已经换过，必须重新签发。
+function issueCsrf(req, rotate) {
+    if (rotate || !req.session.csrfToken) {
         req.session.csrfToken = crypto.randomBytes(24).toString("hex");
     }
     return req.session.csrfToken;

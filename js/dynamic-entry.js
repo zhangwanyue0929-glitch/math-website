@@ -53,6 +53,9 @@
                 if (part.trim()) list.appendChild(SuanjingUI.el("li", "", part.trim()));
             });
             SuanjingUI.offlineNotice(status, "这条展项来自数据库。");
+            if (window.SuanjingComments) {
+                SuanjingComments.bind(document.getElementById("exhibitComments"), kind, slug);
+            }
         }).catch(function (error) {
             SuanjingUI.offlineNotice(status, error.message);
         });
