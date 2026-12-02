@@ -9,6 +9,7 @@
  *   sourceText 史料原文，只放传世文献里的句子，并在 sourceNote 写出处。
  *   modernText 现代释义，用今天的话说明意思，不冒充古人的话。
  *   demoNote   辅助演示，说明页面上的图、算盘、滑块是本馆做的，不是古籍插图。
+ * diagram 只给 tools/render-pages.js 选 SVG 用，不写进数据库。后台改不了这张图。
  */
 (function (root, factory) {
     var data = factory();

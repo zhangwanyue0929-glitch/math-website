@@ -130,6 +130,26 @@
         messageEl.textContent = text;
     }
 
+    var saveHint = document.getElementById("puzzleSaveHint");
+
+    function paintSaveHint(best) {
+        if (!saveHint || !window.SuanjingAPI) return;
+        if (!SuanjingAPI.state.online || !SuanjingAPI.state.user) {
+            saveHint.textContent = "游客可以游玩。登录后，通关步数会记在你的账号里。";
+            return;
+        }
+        if (best) saveHint.textContent = "已登录。你的最少步数是 " + best + "。";
+        else saveHint.textContent = "已登录。通关后会记下你的最少步数。";
+    }
+
+    function saveBest(moves) {
+        if (!window.SuanjingAPI || !SuanjingAPI.state.user) return;
+        SuanjingAPI.request("me/puzzle", { method: "POST", body: { moves: moves } }).then(function (data) {
+            paintSaveHint(data.best);
+            if (data.improved) setMessage("通关！这是你目前最少的步数：" + data.best + "。");
+        }).catch(function () {});
+    }
+
     function checkWin() {
         var caocao = pieces.find(function (piece) { return piece.id === "caocao"; });
         if (caocao.x === 1 && caocao.y === 3) {
@@ -137,6 +157,7 @@
             shell.classList.add("won");
             banner.hidden = false;
             setMessage("通关！曹操已到达华容道出口，共用 " + moves + " 步。");
+            saveBest(moves);
         }
     }
 
@@ -303,6 +324,18 @@
     }
 
     restartButton.addEventListener("click", setupPuzzle);
+    if (window.SuanjingAPI) {
+        SuanjingAPI.ready.then(function () {
+            if (!SuanjingAPI.state.user) {
+                paintSaveHint(null);
+                return;
+            }
+            SuanjingAPI.request("me/puzzle").then(function (data) {
+                paintSaveHint(data.best);
+            }).catch(function () { paintSaveHint(null); });
+        });
+    }
+
     window.addEventListener("resize", function () {
         if (drag) return;
         stepSize();

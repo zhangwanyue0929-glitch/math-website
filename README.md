@@ -15,17 +15,9 @@
 2. 安装 [Node.js 18](https://nodejs.org/zh-cn) 或更高版本，安装时勾选 **Add to PATH**。装好后重新打开一次资源管理器。
 3. 双击解压目录里的 **`启动.bat`**。
 
-脚本会检查 Node，准备 MySQL 8，没有 `server/.env` 就按样本生成，然后执行 `npm install`、建表、写入展项和调查题，启动网站并打开 <http://localhost:3000>。黑色窗口要留着，关掉它网站就停了。下次再双击即可，不必重新下载。
+脚本会检查 Node，准备 MySQL 8，没有 `server/.env` 就按样本生成，然后执行 `npm install`、用 `prisma db push` 按 `schema.prisma` 建表（不建影子库）、写入展项和调查题，启动网站并打开 <http://localhost:3000>。黑色窗口要留着，关掉它网站就停了。下次再双击即可，不必重新下载。
 
-默认管理员（只给本机答辩，不要放到公网）：
-
-| 项目 | 值 |
-| --- | --- |
-| 用户名 | `admin` |
-| 密码 | `Suanjing-Admin-2026` |
-| 邮箱 | `admin@suanjing.local` |
-| 密保问题 | 本馆的馆名是什么 |
-| 密保答案 | 算经千年 |
+管理员用户名是 `admin`。密码不写在仓库里：第一次启动时生成，显示在黑色窗口里一次，并保存在 `server/.admin-password`。这个文件已经在 `.gitignore` 里，不要提交。邮箱是 `admin@suanjing.local`，密保问题是「本馆的馆名是什么」，答案是「算经千年」。只给本机答辩用。
 
 MySQL 怎么准备，脚本按这个顺序处理：
 
@@ -85,6 +77,7 @@ css/  js/  assets/        样式、脚本、图片和演示短片
 assets/video              本馆制作的 mp4 / webm，附海报和中文字幕
 js/content-data.js        静态底稿，GitHub Pages 用它保底
 js/api.js                 探测服务器；连不上就走静态内容
+tools/                    一键启动、生成页面和演示短片的脚本
 server/src                Express 路由和会话
 server/prisma             表结构、迁移和种子
 server/uploads            后台上传的图片，数据库只存 media/文件名
@@ -143,30 +136,22 @@ copy .env.example .env
 
 ```bat
 npm install
-npx prisma migrate deploy
+npx prisma db push
 npm run seed
 npm start
 ```
 
-`npm install` 会生成 Prisma Client。`migrate deploy` 按 `prisma/migrations` 建表。`seed` 写入展项、五道调查题，以及下面这名管理员（仅当该用户名还不存在）。
+`npm install` 会生成 Prisma Client。`db push` 按 `schema.prisma` 改表，不需要影子库，所以演示账号也能用。`seed` 写入展项、五道调查题，以及管理员（仅当该用户名还不存在）。管理员密码要先写在 `server/.env` 的 `SEED_ADMIN_PASSWORD`，或先双击过一次「启动.bat」。
 
 看到「算经千年已启动： http://localhost:3000」后，用浏览器打开这个地址。
 
 再次执行 `npm run seed` 不会盖掉已经改过的展项，也不会重置管理员密码。想恢复初始文字时，不要靠反复 seed；可以在后台改回去，或清空 `content_items` 后再 seed。
 
-### 5. 本机默认管理员
+### 5. 本机管理员
 
-| 项目 | 值 |
-| --- | --- |
-| 用户名 | `admin` |
-| 密码 | `Suanjing-Admin-2026` |
-| 邮箱 | `admin@suanjing.local` |
-| 密保问题 | 本馆的馆名是什么 |
-| 密保答案 | 算经千年 |
+用户名是 `admin`。密码在第一次启动时生成，写在 `server/.admin-password`，也会在启动窗口里出现一次。不要把密码写进仓库或论文的公开附件。
 
-这是课程演示账号，不是可以放到公网上的密码。
-
-普通访客从「注册」自己建账号。注册时要留密保。忘记密码时打开「找回密码」，回答密保后设置新密码。本系统不发邮件，因为实验室不一定有邮箱服务器。
+普通用户从「注册」自己建账号。注册时要留密保。忘记密码时打开「找回密码」，回答密保后设置新密码。本系统不发邮件，因为实验室不一定有邮箱服务器。没登录的人在页面上称为游客。
 
 ### 6. 可选自测
 
@@ -182,9 +167,10 @@ node scripts/smoke.js
 改完 `js/content-data.js` 后，如果还想重做静态二级页面：
 
 ```bat
-cd server
-npm run render-pages
+node tools/render-pages.js
 ```
+
+演示短片的生成脚本是 `node tools/render-demos.js`。一键启动脚本是 `tools/bootstrap.js`。
 
 已经写进数据库的文字不会因为这一步改变。
 

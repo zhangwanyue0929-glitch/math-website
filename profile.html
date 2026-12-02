@@ -30,7 +30,16 @@
 <main class="plain-page page-plain">
     <h1 class="page-title">个人中心</h1>
     <p id="who" class="lead"></p>
+    <p id="visitProgress" class="lead"></p>
     <p id="profileNotice" class="notice" hidden></p>
+    <form id="passwordForm" class="panel stack-form">
+        <h2>修改密码</h2>
+        <label class="field">原密码<input id="oldPassword" type="password" required maxlength="64" autocomplete="current-password"></label>
+        <label class="field">新密码<input id="newPassword" type="password" required maxlength="64" autocomplete="new-password"></label>
+        <label class="field">再输入一次新密码<input id="newPassword2" type="password" required maxlength="64" autocomplete="new-password"></label>
+        <p id="passwordError" class="form-error" role="alert"></p>
+        <button class="btn" type="submit">保存新密码</button>
+    </form>
     <div class="sheet-actions">
         <a id="adminLink" class="btn" href="admin.html" hidden>进入后台</a>
         <button id="logoutBtn" class="btn btn-ghost" type="button">退出登录</button>

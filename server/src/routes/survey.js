@@ -1,6 +1,6 @@
 const express = require("express");
 const { prisma } = require("../db");
-const { cleanText } = require("../lib/http");
+const { cleanText, countChoices } = require("../lib/http");
 const { asyncRoute, requireLogin } = require("../middleware/security");
 
 const router = express.Router();
@@ -13,12 +13,9 @@ async function loadQuestions(userId) {
     });
     return questions.map(function (question) {
         const options = JSON.parse(question.options);
-        const counts = {};
-        options.forEach(function (option) { counts[option] = 0; });
+        const counts = countChoices(options, question.answers);
         let mine = "";
         question.answers.forEach(function (answer) {
-            if (counts[answer.choice] === undefined) counts[answer.choice] = 0;
-            counts[answer.choice] += 1;
             if (userId && answer.userId === userId) mine = answer.choice;
         });
         return {

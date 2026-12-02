@@ -27,13 +27,15 @@
         data.items.forEach(function (item) {
             if (key === "msg") {
                 var card = SuanjingUI.el("article", "message-card");
-                card.appendChild(SuanjingUI.el("span", "tag", SuanjingUI.statusLabel[item.status] || item.status));
+                var where = item.exhibit ? item.exhibit : "全馆留言板";
+                card.appendChild(SuanjingUI.el("span", "tag", (SuanjingUI.statusLabel[item.status] || item.status) + " · " + where));
                 card.appendChild(SuanjingUI.el("p", "", item.content));
                 if (item.reply) card.appendChild(SuanjingUI.el("p", "", "馆方回复：" + item.reply));
                 card.appendChild(SuanjingUI.el("p", "help", SuanjingUI.formatTime(item.createdAt)));
                 list.appendChild(card);
                 return;
             }
+            var wrap = SuanjingUI.el("div", "record-row");
             var link = document.createElement("a");
             link.className = "record-card";
             link.href = item.pageUrl || "catalog.html";
@@ -41,7 +43,23 @@
             link.appendChild(SuanjingUI.el("h2", "", item.title));
             var when = key === "fav" ? item.favouredAt : item.visitedAt;
             link.appendChild(SuanjingUI.el("p", "help", SuanjingUI.formatTime(when)));
-            list.appendChild(link);
+            wrap.appendChild(link);
+            if (key === "fav") {
+                var cancel = SuanjingUI.el("button", "small-btn", "取消收藏");
+                cancel.type = "button";
+                cancel.addEventListener("click", function () {
+                    SuanjingAPI.request("favourites", {
+                        method: "POST",
+                        body: { kind: String(item.kind || "").toLowerCase(), slug: item.slug }
+                    }).then(function () {
+                        load("fav");
+                    }).catch(function (error) {
+                        SuanjingUI.offlineNotice(notice, error.message);
+                    });
+                });
+                wrap.appendChild(cancel);
+            }
+            list.appendChild(wrap);
         });
         panel.appendChild(list);
         var pager = SuanjingUI.el("div", "pager");
@@ -68,6 +86,29 @@
         show(tab.getAttribute("data-tab"));
     });
 
+    document.getElementById("passwordForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var errorNode = document.getElementById("passwordError");
+        errorNode.textContent = "";
+        var next = document.getElementById("newPassword").value;
+        if (next !== document.getElementById("newPassword2").value) {
+            errorNode.textContent = "两次输入的新密码不一致。";
+            return;
+        }
+        SuanjingAPI.request("me/password", {
+            method: "POST",
+            body: {
+                oldPassword: document.getElementById("oldPassword").value,
+                newPassword: next
+            }
+        }).then(function () {
+            document.getElementById("passwordForm").reset();
+            SuanjingUI.offlineNotice(notice, "密码已修改。下次请用新密码登录。");
+        }).catch(function (error) {
+            errorNode.textContent = error.message;
+        });
+    });
+
     document.getElementById("logoutBtn").addEventListener("click", function () {
         SuanjingAPI.request("auth/logout", { method: "POST", body: {} }).then(function () {
             location.href = "index.html";
@@ -75,6 +116,9 @@
             SuanjingUI.offlineNotice(notice, error.message);
         });
     });
+
+    var passwordForm = document.getElementById("passwordForm");
+    passwordForm.hidden = true;
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
@@ -86,8 +130,12 @@
             return;
         }
         var user = SuanjingAPI.state.user;
-        document.getElementById("who").textContent = user.username + " · " + (user.role === "ADMIN" ? "管理员" : "访客");
+        passwordForm.hidden = false;
+        document.getElementById("who").textContent = user.username + " · " + (user.role === "ADMIN" ? "管理员" : "普通用户");
         if (user.role === "ADMIN") document.getElementById("adminLink").hidden = false;
+        SuanjingAPI.request("records/progress").then(function (data) {
+            document.getElementById("visitProgress").textContent = "已参观 " + data.visited + " / " + data.total;
+        }).catch(function () {});
         show("fav");
         load("fav");
         load("msg");

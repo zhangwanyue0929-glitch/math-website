@@ -4,12 +4,11 @@
  * 找回密码不发邮件：实验室不一定有邮箱服务器，密保问题可以在答辩时当场走完。
  */
 const express = require("express");
-const crypto = require("crypto");
 const rateLimit = require("express-rate-limit");
 const { prisma } = require("../db");
 const { hashText, checkText, DUMMY_HASH } = require("../lib/passwords");
 const { cleanText, isEmail, isUsername, isPassword, publicUser } = require("../lib/http");
-const { asyncRoute } = require("../middleware/security");
+const { asyncRoute, issueCsrf } = require("../middleware/security");
 
 const router = express.Router();
 
@@ -22,11 +21,6 @@ const authLimiter = rateLimit({
     message: { error: "尝试过于频繁，请稍后再试。" }
 });
 
-function newCsrf(req) {
-    req.session.csrfToken = crypto.randomBytes(24).toString("hex");
-    return req.session.csrfToken;
-}
-
 function startSession(req, res, user) {
     const snapshot = publicUser(user);
     req.session.regenerate(function (error) {
@@ -35,7 +29,7 @@ function startSession(req, res, user) {
             return;
         }
         req.session.userId = user.id;
-        const csrfToken = newCsrf(req);
+        const csrfToken = issueCsrf(req, true);
         req.session.save(function (saveError) {
             if (saveError) {
                 res.status(500).json({ error: "会话保存失败。" });

@@ -9,6 +9,7 @@ const helmet = require("helmet");
 const session = require("express-session");
 const { prisma } = require("./db");
 const { PrismaSessionStore } = require("./session-store");
+const { SESSION_MS } = require("./lib/constants");
 const { csrfProtection, issueCsrf } = require("./middleware/security");
 
 const ROOT = path.join(__dirname, "..", "..");
@@ -48,7 +49,7 @@ function createApp() {
             httpOnly: true,
             sameSite: "lax",
             secure: process.env.COOKIE_SECURE === "true",
-            maxAge: 7 * 24 * 3600 * 1000
+            maxAge: SESSION_MS
         }
     }));
 

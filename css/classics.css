@@ -231,26 +231,35 @@
 }
 
 #pascal {
-    display: grid;
-    gap: 6px;
     overflow-x: auto;
     padding-bottom: 6px;
 }
 
-.pascal-row {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
+.pascal-table {
+    margin: 8px auto 0;
+    border-collapse: separate;
+    border-spacing: 6px;
 }
 
-.pascal-row span {
+.pascal-table caption {
+    caption-side: bottom;
+    padding-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.pascal-table td {
     min-width: 36px;
-    padding: 6px 6px;
+    height: 32px;
+    padding: 4px 6px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.pascal-table td:not(:empty) {
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--card-2);
-    text-align: center;
-    font-size: 15px;
 }
 
 #sideText {
