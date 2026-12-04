@@ -295,12 +295,32 @@ function appUserWorks(mysqlBin, port) {
     return result.status === 0;
 }
 
+// sc query 的状态行在中文 Windows 上仍是 STOPPED / RUNNING。
+function windowsServiceState(name) {
+    const result = capture("sc", ["query", name], { shell: true });
+    const text = String(result.stdout || "") + String(result.stderr || "");
+    if (/1060|does not exist|指定的服务未安装/.test(text)) return "";
+    if (/STOPPED|已停止/.test(text)) return "stopped";
+    if (/RUNNING|正在运行/.test(text)) return "running";
+    if (result.status !== 0) return "";
+    return "other";
+}
+
+// 返回仍然停着的服务名。net start 需要管理员；普通双击失败时不要假装已经启动。
 async function startWindowsService() {
-    if (process.platform !== "win32") return;
-    ["MySQL84", "MySQL80", "MySQL", "MySQL57"].forEach(function (name) {
+    const stopped = [];
+    if (process.platform !== "win32") return stopped;
+    const names = ["MySQL84", "MySQL80", "MySQL", "MySQL57"];
+    for (let i = 0; i < names.length; i += 1) {
+        const name = names[i];
+        const before = windowsServiceState(name);
+        if (!before || before === "running") continue;
         capture("net", ["start", name], { shell: true, stdio: "ignore" });
-    });
+        const after = windowsServiceState(name);
+        if (after === "stopped" || after === "other") stopped.push(name);
+    }
     await sleep(1500);
+    return stopped;
 }
 
 function startLinuxService() {
@@ -430,8 +450,27 @@ async function ensurePortable(port) {
     return mysqld;
 }
 
+async function confirmPortableDownload(stoppedServices) {
+    if (!stoppedServices.length) return true;
+    const name = stoppedServices.join("、");
+    say("本机已经安装了 MySQL 服务（" + name + "），但服务是停止的。");
+    say("当前这个窗口没有管理员权限，所以没能把它启动。请先任选一种办法：");
+    say("1. 在「启动.bat」上右键，选择「以管理员身份运行」。");
+    say("2. 按 Win+R，输入 services.msc，在「服务」里找到 " + stoppedServices[0] + "，点「启动」。");
+    say("做完后重新双击「启动.bat」。不必下载另一份数据库。");
+    if (!process.stdin.isTTY) {
+        fail("没有交互窗口，不会自动下载大约 200MB 的免安装包。请先启动 " + stoppedServices[0] + "。");
+    }
+    const answer = await ask("仍要下载大约 200MB 的免安装 MySQL 吗？输入 y 继续，直接回车则退出 [y/N]：");
+    if (!/^y(es)?$/i.test(answer)) {
+        fail("已取消下载。请先按上面的说明启动 " + stoppedServices[0] + "，再双击一次。");
+    }
+    return true;
+}
+
 async function ensureMysql() {
     let bins = mysqlBins();
+    const stoppedServices = await startWindowsService();
     if (!bins.length && process.platform === "linux") {
         if (tryApt()) {
             startLinuxService();
@@ -439,8 +478,7 @@ async function ensureMysql() {
             bins = mysqlBins();
         }
     }
-    if (bins.length) {
-        await startWindowsService();
+    if (bins.length && !stoppedServices.length) {
         startLinuxService();
         for (let i = 0; i < 15; i += 1) {
             if (await portOpen(3306)) break;
@@ -483,6 +521,7 @@ async function ensureMysql() {
             say("3306 端口已被占用，但不是可用的 MySQL 8。改用 3307，避免影响原来的数据库。");
             port = 3307;
         }
+        await confirmPortableDownload(stoppedServices);
         await ensurePortable(port);
         bins = mysqlBins();
         if (!bins.length) fail("MySQL 客户端仍未找到。");
