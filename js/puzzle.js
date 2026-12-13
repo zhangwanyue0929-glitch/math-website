@@ -1,5 +1,5 @@
 /**
- * 华容道 · 横刀立马
+ * 益智体验 · 横刀立马（民间或称华容道）
  *
  * 棋盘 4 列 × 5 行。棋子占 18 格，剩下 2 格是空位。
  *   曹操 2×2，关羽 2×1（横放在曹操下方），
@@ -156,7 +156,7 @@
             won = true;
             shell.classList.add("won");
             banner.hidden = false;
-            setMessage("通关！曹操已到达华容道出口，共用 " + moves + " 步。");
+            setMessage("通关！最大的一块已到达出口，共用 " + moves + " 步。");
             saveBest(moves);
         }
     }

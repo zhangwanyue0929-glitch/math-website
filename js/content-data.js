@@ -2,7 +2,7 @@
  * 全馆展项的静态底稿。
  * 浏览器直接打开时，二级页面和目录用这份数据保底；
  * Node 种子脚本也会 require 同一份文件，写进 MySQL。
- * 后台改过的文字只存在数据库里，不会回写这个文件。
+ * 种子脚本会按类别和编号更新这些文字和视频地址，不改用户、留言和收藏。
  * GitHub Pages 上没有数据库，访客看到的就是这里的文字。
  *
  * 三段文字的分工（开题报告要求区分清楚）：
@@ -384,7 +384,7 @@
         {
             kind: "EXHIBIT",
             slug: "puzzle",
-            title: "华容道",
+            title: "益智体验",
             subtitle: "移形换位的滑块游戏",
             summary: "华容道是明清以来流传的滑块游戏。棋子姓名来自《三国演义》的故事，不是任何一部算经里的题目。",
             sourceNote: "本馆不把华容道写成算经原文。它放在互动区，是为了让“步数”和“位置”可以被亲手移动。",
@@ -424,18 +424,20 @@
         }
     ];
 
-    var videoCaptions = {
-        geyuan: "本馆制作的演示。圆内接正多边形从 6 边逐次加倍到 96 边。旁边的圆周率用现代公式估算，只为看出误差变小。这不是刘徽的算筹原图，也不是已经失传的《缀术》。",
-        gougu: "本馆制作的演示。勾变化时，弦长按勾股关系跟着变。图形是本馆画的，不是《周髀算经》或《九章算术》的书影。",
-        yanghui: "本馆制作的演示。每一数由肩上左右两数相加得到。杨辉写明此术贾宪已用。本片不是宋版书影，也不把这张表说成杨辉的发明。",
-        suanpan: "本馆制作的演示。上珠一颗当五，下珠一颗当一，靠梁才计数。短片里依次拨出 3、8，再进位成 10。算盘晚于算筹，不是汉代算经里的工具。",
-        dayan: "本馆制作的演示。四个格子只标出《数书九章》术文里的右上、右下、左上、左下。这不是一道大衍题的完整演算。",
-        siyuan: "本馆制作的演示。天、地、人、物四个方位用来记住四元的名称。筹算的真实布式比这张图密。本片不是《四元玉鉴》的版式。",
-        rods: "本馆制作的演示。个位用纵式、十位用横式，画面上是二十三。这不是出土算筹的照片。",
-        haidao: "本馆制作的演示。两根表遥望海岛，帮助看前表、后表和视线。比例是为了放进画面，不是按一百二十三步画的实测图。",
-        tianyuan: "本馆制作的演示。圆城和“天元一”只说明李冶用天元表示未知数。没有使用想象画像，也不是金元刻本上的插图。",
-        huarong: "本馆制作的演示。华容道是滑块益智游戏：棋子滑进空格。它不是任何一部算经的题目，画面上也不是历史肖像。"
-    };
+    var essays = {};
+    if (typeof window !== "undefined" && window.SUANJING_ESSAYS) {
+        essays = window.SUANJING_ESSAYS;
+    } else if (typeof require === "function") {
+        essays = require("./exhibit-essays");
+    }
+    items.forEach(function (item) {
+        var extra = essays[item.kind + ":" + item.slug];
+        if (!extra) return;
+        ["subtitle", "summary", "sourceNote", "sourceText", "modernText", "demoNote", "points", "videoCaption"].forEach(function (key) {
+            if (extra[key]) item[key] = extra[key];
+        });
+    });
+
     var videoOf = {
         "MATHEMATICIAN:zuchongzhi": "geyuan",
         "MATHEMATICIAN:liuhui": "geyuan",
@@ -463,10 +465,6 @@
         var clip = videoOf[item.kind + ":" + item.slug];
         if (!clip) return;
         item.videoUrl = "assets/video/" + clip + ".mp4";
-        item.videoCaption = videoCaptions[clip];
-        if (item.demoNote.indexOf("下方短片") === -1) {
-            item.demoNote = item.demoNote.replace(/\s*$/, "") + "下方短片由本馆制作，用来看清这个过程，不是古籍影像，也不是人物写真。";
-        }
     });
 
     return {

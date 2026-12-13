@@ -22,7 +22,7 @@
         <a class="active" href="mathematicians.html">数学家</a>
         <a href="classics.html">数学经典</a>
         <a href="abacus.html">算盘互动</a>
-        <a href="puzzle.html">华容道</a>
+        <a href="puzzle.html">益智体验</a>
         <a class="nav-minor" href="board.html">留言</a>
         <a class="nav-minor" href="survey.html">调查</a>
         <a class="nav-minor" href="login.html" data-nav-account>登录</a>
@@ -31,6 +31,13 @@
 
 <main class="hall page-plain">
     <h1 class="hall-title">数学家专题馆</h1>
+    <section class="guide">
+        <h2>这间展厅怎么选人</h2>
+        <p>画像栏只放五位有后世画像可用的数学家：祖冲之、刘徽、杨辉、秦九韶、朱世杰。画像帮助辨认专题，不是当时的写真，说明写在各人的专题页上。李冶没有可靠写真，不进这排画像，专题页用一枚题名印章。生卒年没有把握的，宁可写“没有可靠记载”，也不补一个看起来精确的数字。祖冲之的生年就有 429 与 427 两说，本馆取 429，并在正文里记下另一说。</p>
+        <h2>不要把成果合并</h2>
+        <p>刘徽的割圆注和祖冲之的密率是前后相接的两件事。《缀术》已佚，不能用动画把失传的步骤填回去。杨辉记录贾宪已用的三角表，图注写明出处。秦九韶的大衍求一术和李冶的天元术，一个在南，一个在北，术文里的“天元”也不总是同一个用法。朱世杰的四元术由莫若的序点明“天地人物”，序和算题仍要分开。短片来自开放授权的现代资料，用来看过程，来源写在画面下面。</p>
+        <p>点左侧人名，右侧会换摘要、要点和短片。想核对原文，再进专题页。专题页的文字和这里用同一份材料，静态打开时也能读到，不依赖数据库是否已经启动。</p>
+    </section>
     <div class="hall-container">
         <aside class="people-list" aria-label="数学家列表">
             <button class="person-btn active" type="button" data-person="zuchongzhi">祖冲之</button>
@@ -58,12 +65,10 @@
                 </div>
             </div>
             <figure class="demo-video" id="personVideo">
-                <video id="personVideoEl" controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" aria-label="本馆制作的演示：割圆术">
-                    <source src="assets/video/geyuan.webm" type="video/webm">
+                <video id="personVideoEl" controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" aria-label="割圆短片：开放授权的多边形动画">
                     <source src="assets/video/geyuan.mp4" type="video/mp4">
-                    <track kind="captions" srclang="zh-CN" label="中文" src="assets/video/geyuan.vtt">
                 </video>
-                <figcaption id="personVideoCaption">本馆制作的演示。圆内接正多边形从 6 边逐次加倍到 96 边。旁边的圆周率用现代公式估算，只为看出误差变小。这不是刘徽的算筹原图，也不是已经失传的《缀术》。</figcaption>
+                <figcaption id="personVideoCaption">前段为 Wikimedia Commons《正多边形从 6 边加到 96 边》，后段为《圆切成扇形再拼成近似矩形》，均为 CC BY-SA 4.0 的现代动画。链接见 assets/video/SOURCES.md。用来看割圆和以直代曲，不是刘徽注的书影。 原始链接：https://commons.wikimedia.org/wiki/File:Archimedes%27_polygon_doubling_from_6_to_96_sides,_animation.webm （Sebastian Hirnschall，CC BY-SA 4.0）。</figcaption>
             </figure>
         </section>
     </div>
@@ -72,6 +77,7 @@
 
 <script src="js/api.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/exhibit-essays.js"></script>
 <script src="js/demo-videos.js"></script>
 <script src="js/mathematicians.js"></script>
 </body>

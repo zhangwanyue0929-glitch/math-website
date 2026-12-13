@@ -1,30 +1,27 @@
 /**
- * 把 assets/video 里的演示短片放进页面。
- * mp4、webm、海报和中文字幕用同一组文件名，方便静态页面直接写死，也方便后台只改 mp4 地址。
+ * 展项短片只使用 mp4 和海报。
+ * 不再挂 webm 或 vtt，避免文件不存在时出现 404。
  */
 (function (global) {
-    function filesOf(mp4) {
-        var stem = String(mp4 || "").replace(/\.mp4$/i, "");
-        return {
-            mp4: stem + ".mp4",
-            webm: stem + ".webm",
-            poster: stem + "-poster.jpg",
-            vtt: stem + ".vtt"
-        };
+    function posterOf(mp4) {
+        return String(mp4 || "").replace(/\.mp4$/i, "-poster.jpg");
     }
 
     function fill(video, mp4, caption) {
         if (!video || !mp4) return;
-        var files = filesOf(mp4);
-        var mp4El = video.querySelector("source[type='video/mp4']");
-        var webmEl = video.querySelector("source[type='video/webm']");
+        var webm = video.querySelector("source[type='video/webm']");
+        if (webm && webm.parentNode) webm.parentNode.removeChild(webm);
         var track = video.querySelector("track");
-        var same = mp4El && mp4El.getAttribute("src") === files.mp4;
-        if (!same) {
-            if (webmEl) webmEl.setAttribute("src", files.webm);
-            if (mp4El) mp4El.setAttribute("src", files.mp4);
-            video.setAttribute("poster", files.poster);
-            if (track) track.setAttribute("src", files.vtt);
+        if (track && track.parentNode) track.parentNode.removeChild(track);
+        var mp4El = video.querySelector("source[type='video/mp4']");
+        if (!mp4El) {
+            mp4El = document.createElement("source");
+            mp4El.type = "video/mp4";
+            video.appendChild(mp4El);
+        }
+        if (mp4El.getAttribute("src") !== mp4) {
+            mp4El.setAttribute("src", mp4);
+            video.setAttribute("poster", posterOf(mp4));
             video.load();
         }
         if (caption) video.setAttribute("aria-label", caption);
@@ -42,39 +39,24 @@
             fill(existing, mp4, caption);
             return;
         }
-        var files = filesOf(mp4);
         var figure = document.createElement("figure");
         figure.className = "demo-video";
         var video = document.createElement("video");
         video.controls = true;
         video.setAttribute("playsinline", "");
         video.preload = "metadata";
-        video.setAttribute("poster", files.poster);
-        video.setAttribute("aria-label", caption || "本馆制作的演示");
-        var webm = document.createElement("source");
-        webm.src = files.webm;
-        webm.type = "video/webm";
-        var mp4El = document.createElement("source");
-        mp4El.src = files.mp4;
-        mp4El.type = "video/mp4";
-        var track = document.createElement("track");
-        track.kind = "captions";
-        track.srclang = "zh-CN";
-        track.label = "中文";
-        track.src = files.vtt;
-        video.appendChild(webm);
-        video.appendChild(mp4El);
-        video.appendChild(track);
+        video.setAttribute("poster", posterOf(mp4));
+        video.setAttribute("aria-label", caption || "展项影像");
+        var source = document.createElement("source");
+        source.src = mp4;
+        source.type = "video/mp4";
+        video.appendChild(source);
         var cap = document.createElement("figcaption");
-        cap.textContent = caption || "本馆制作的演示。";
+        cap.textContent = caption || "";
         figure.appendChild(video);
         figure.appendChild(cap);
         container.appendChild(figure);
     }
 
-    global.SuanjingVideo = {
-        filesOf: filesOf,
-        fill: fill,
-        mount: mount
-    };
+    global.SuanjingVideo = { fill: fill, mount: mount };
 })(window);

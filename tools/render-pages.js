@@ -137,7 +137,7 @@ function nav(active) {
         + item("mathematicians.html", "数学家")
         + item("classics.html", "数学经典")
         + item("abacus.html", "算盘互动")
-        + item("puzzle.html", "华容道")
+        + item("puzzle.html", "益智体验")
         + item("board.html", "留言", true)
         + item("survey.html", "调查", true)
         + "<a class=\"nav-minor\" href=\"login.html\" data-nav-account>登录</a>"
@@ -160,15 +160,11 @@ function pageOf(item) {
 function videoFigure(item) {
     if (!item.videoUrl) return "";
     const mp4 = item.videoUrl;
-    const webm = mp4.replace(/\.mp4$/, ".webm");
     const poster = mp4.replace(/\.mp4$/, "-poster.jpg");
-    const vtt = mp4.replace(/\.mp4$/, ".vtt");
-    const caption = item.videoCaption || "本馆制作的演示。";
+    const caption = item.videoCaption || "本段影像来自公开资料，详见 assets/video/SOURCES.md。";
     return "<figure class=\"demo-video\"><video controls playsinline preload=\"metadata\" poster=\""
         + escapeHtml(poster) + "\" data-field-src=\"videoUrl\" aria-label=\"" + escapeHtml(caption) + "\">"
-        + "<source src=\"" + escapeHtml(webm) + "\" type=\"video/webm\">"
         + "<source src=\"" + escapeHtml(mp4) + "\" type=\"video/mp4\">"
-        + "<track kind=\"captions\" srclang=\"zh-CN\" label=\"中文\" src=\"" + escapeHtml(vtt) + "\">"
         + "</video><figcaption data-field=\"videoCaption\">" + escapeHtml(caption) + "</figcaption></figure>";
 }
 
