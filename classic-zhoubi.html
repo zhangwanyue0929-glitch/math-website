@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a class="active" href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,16 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">战国至汉代成书的天文数学书</p>
             <h1 data-field="title">周髀算经</h1>
-            <p class="summary" data-field="summary">现存较早系统使用勾股测量的著作之一。商高对周公问，留下了“勾广三，股修四，径隅五”。书同时是一部天文书，日高数字依赖盖天模型，不能当成今天测到的日地距离。</p>
+            <p class="summary" data-field="summary">《周髀算经》从立表测影谈起，借助直角三角形研究距离与高度。书中周公与商高的问答，留下了勾三、股四、弦五的记述。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="classics.html#gougu">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="勾三股四弦五示意"><polyline points="40,180 40,60 200,180 40,180" fill="rgba(139,58,50,0.08)" stroke="#8b3a32" stroke-width="3"/><text x="18" y="126" fill="#8b3a32" font-size="16">勾</text><text x="108" y="204" fill="#8b3a32" font-size="16">股</text><text x="124" y="112" fill="#8b3a32" font-size="16">弦</text></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="勾三股四弦五示意"><polyline points="40,180 40,60 200,180 40,180" fill="rgba(139,58,50,0.08)" stroke="#8b3a32" stroke-width="3"/><text x="18" y="126" fill="#8b3a32" font-size="16">勾</text><text x="108" y="204" fill="#8b3a32" font-size="16">股</text><text x="124" y="112" fill="#8b3a32" font-size="16">弦</text></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">《周髀算经》卷上，商高答周公。可对读中国哲学书电子化计划《周髀算经》。成书过程约跨战国至汉代。</p><blockquote data-field="sourceText">数之法出于圆方。圆出于方，方出于矩，矩出于九九八十一。故折矩，以为勾广三，股修四，径隅五。既方之，外半其一矩，环而共盘，得成三四五。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】《周髀算经》以周公、商高的问答开篇。这种对话是古书常见的写法，不能据此断定周公本人做过这道测量。成书跨战国到汉代，里面既有勾股，也有用表杆测日影的宇宙模型，通常称为盖天说。</p><p>【主要成就】“勾广三，股修四，径隅五”是 3² + 4² = 5² 的特例。“既方之，外半其一矩”是用拼图说明这个特例：把勾股形补成正方形，再把外面的矩拼回去，得到三、四、五。这是以形释数，比只背口诀更接近后来刘徽的出入相补，但还不是一整套勾股章。</p><p>【原文与释义】“数之法出于圆方”把记数和圆、方连在一起，是全书的开头，不是一句无关的套话。后面的日高、日径那些数字建立在当时的模型上。模型变了，数字就不能直接当成物理测量。读这本书要分开两层：勾股关系可以在图形里验证；书里的宇宙尺寸是历史模型。</p><p>【影响与意义】勾三股四弦五成为后来算书反复使用的标准例子。《九章》勾股章把更多测量收成术文，《周髀》则让这个例子先和一个天文传统绑在一起。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">四个相同的直角三角形，能拼出多大的正方形？试着先算出中间留下的面积。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" data-field-src="videoUrl" aria-label="《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/gougu.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
-                <ul class="point-list" data-field-list="points"><li>勾三、股四、径隅五</li><li>测量传统与天文模型要分开看</li><li>成书约在战国至汉代</li></ul>
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">《周髀算经》卷上，商高答周公</p><blockquote data-field="sourceText">数之法出于圆方。圆出于方，方出于矩，矩出于九九八十一。故折矩，以为勾广三，股修四，径隅五。既方之，外半其一矩，环而共盘，得成三四五。</blockquote></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>“矩”是用来确定直角的工具。沿矩的两臂分别量取三和四个单位，再把两端连接起来，所得斜边恰好长五个单位。书中称这条斜线为“径隅”。</p><p>将这个直角三角形整体放大一倍，三边变为六、八、十，边长的比例保持不变。在立表测影的情境下，利用相似图形的比例，可以从地面上量得的长度推求高度。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">将四个全等的直角三角形拼成方框，计算中央正方形的面积。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" data-field-src="videoUrl" aria-label="《勾股弦图》　现代演示 · 24 秒"><source src="assets/video/gougu.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《勾股弦图》　现代演示 · 24 秒</figcaption></figure></section>
+                <ul class="point-list" data-field-list="points"><li>矩与直角</li><li>立表测影</li><li>勾三股四弦五</li></ul>
             </div>
         </div>
     </article>

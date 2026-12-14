@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a class="active" href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,16 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">祖冲之与祖暅</p>
             <h1 data-field="title">南北朝</h1>
-            <p class="summary" data-field="summary">祖冲之把圆周率的上下界推进到小数第七位，并编订《大明历》。祖暅提出后来所称的祖暅原理。两人的话不要合成一个人的成果，《缀术》已经失传。</p>
+            <p class="summary" data-field="summary">南北朝时期，祖冲之和祖暅分别在圆周率计算与立体几何方面取得重要成果。一个研究数值的上下界，一个研究不同形体之间的截面关系。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="person-zuchongzhi.html">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">祖冲之的圆周率见《隋书·律历志》。祖暅的原则见李淳风《九章算术》注所引，不是《缀术》原文。生年有 429 与 427 两说。</p><blockquote data-field="sourceText">正数在盈朒二限之间。密率，圆径一百一十三，圆周三百五十五。约率，圆径七，周二十二。
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">《隋书·律历志》及李淳风等注《九章算术》所引祖暅语</p><blockquote data-field="sourceText">正数在盈朒二限之间。密率，圆径一百一十三，圆周三百五十五。约率，圆径七，周二十二。
 幂势既同，则积不容异。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】南北朝的数学继承汉代的术文和魏晋的注释，又把精度和体积理论往前推了一步。祖冲之以历法和圆周率研究著称，祖暅则以体积研究闻名。祖冲之编订《大明历》，讨论的是历法；圆周率写在《隋书》的备数里，讨论的是圆。两件事都重要，却不是同一条文献。</p><p>【主要成就】前三句讲祖冲之：真值在一盈一朒之间，另外给了密率和约率。后一句讲祖暅：如果两个立体在每一高度的截面面积都相同，它们的体积就相等。这句话和后来欧洲的卡瓦列里原理说的是同一类事实，但祖暅的文本是中国注疏传统里的话，本馆不当成同一篇文章。</p><p>【原文与释义】《隋书》是唐初编成的史书，它记录南朝的成果，本身不是祖冲之的《缀术》。《缀术》在唐代被列为算学教材，后来失传。失传就要直说，不用现代推导填成“原书如此”。祖暅那一句是李淳风注所引，引用时要说“注所引”。</p><p>【影响与意义】密率 355/113 好记也好用，所以后来的教材常常只背分数，忘了它旁边本来还有一盈一朒。本馆把界限和分数放在一起，是为了保住误差这层意思。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。片中采用现代公式计算，不能据此复原《缀术》。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>祖冲之用一大一小两个数夹住圆周率，还给出密率和约率。把直径取作一百一十三，圆周长约为三百五十五，这就是密率的含义。</p><p>祖暅研究的“幂”指面积。两个等高的立体，若在每一相同高度上的平行截面面积都相等，它们的体积便相等。这样就能借助较易计算的立体，求出另一种形体的体积。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。边数越多，两者的面积差越小。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　现代演示 · 24 秒</figcaption></figure></section>
                 <ul class="point-list" data-field-list="points"><li>祖冲之的盈朒二限与密率、约率</li><li>祖暅原理见李淳风注</li><li>《缀术》已佚</li></ul>
             </div>
         </div>

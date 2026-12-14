@@ -70,7 +70,7 @@ macOS 或 Linux 在解压目录执行 `sh 启动.sh`，步骤和 Windows 相同�
 - **现代释义**：用今天的话解释，并标明这不是古人的表述。
 - **辅助演示**：算盘、益智体验、SVG 图和滑块。这些是本馆做的，不是古籍插图。
 
-李冶没有可靠写真，专题页用印章，不放一张想象出来的画像。益智体验写明民间或称华容道，它是滑块游戏，不是算经题目。
+李冶图像为 AI 辅助创作的现代想象图。华容道为民间滑块游戏，采用横刀立马布局。
 
 ## 目录
 
@@ -81,7 +81,7 @@ css/  js/  assets/        样式、脚本、图片和演示短片
 assets/video              馆制短片的 mp4 与海报，来源见 SOURCES.md
 js/content-data.js        静态底稿，GitHub Pages 用它保底
 js/api.js                 探测服务器；连不上就走静态内容
-tools/                    一键启动、生成页面和演示短片的脚本
+tools/                    一键启动、生成展项详情页的脚本
 server/src                Express 路由和会话
 server/prisma             表结构、迁移和种子
 server/uploads            后台上传的图片，数据库只存 media/文件名
@@ -95,7 +95,7 @@ runtime/                  一键脚本下载的 MySQL，不提交
 
 数学家页、发展史、数学经典、典籍分册、算盘和益智体验各有一条短片。
 
-十部馆制数学短片为无声演示，每部 24 秒，内含中文说明。视频和封面随网页发布，详见 `assets/video/SOURCES.md`。旧版工具 `tools/render-demos.js` 输出的演示与现版不同，不能用于覆盖当前影片。现有数据库请先备份再更新展项，启动脚本会按编号刷新展签内容。
+十部馆制数学短片为无声演示，每部 24 秒，内含中文说明。视频和封面随网页发布，详见 `assets/video/SOURCES.md`。现有数据库请先备份再更新展项，启动脚本会按编号刷新展签内容。
 
 ## 手动分步运行
 
@@ -149,7 +149,7 @@ npm start
 
 看到「算经千年已启动： http://localhost:3000」后，用浏览器打开这个地址。
 
-再次执行 `npm run seed` 不会盖掉已经改过的展项，也不会重置管理员密码。想恢复初始文字时，不要靠反复 seed；可以在后台改回去，或清空 `content_items` 后再 seed。
+启动脚本会按展项编号更新内置展签、配图和视频信息。若已在后台编辑过这些展项，请先备份数据库。现有用户、留言、收藏和答卷不会被清空。
 
 ### 5. 本机管理员
 
@@ -174,7 +174,7 @@ node scripts/smoke.js
 node tools/render-pages.js
 ```
 
-演示短片的生成脚本是 `node tools/render-demos.js`。一键启动脚本是 `tools/bootstrap.js`。
+一键启动脚本是 `tools/bootstrap.js`。
 
 已经写进数据库的文字不会因为这一步改变。
 
@@ -205,7 +205,7 @@ GitHub Pages 地址是 `https://zhangwanyue0929-glitch.github.io/math-website/`�
 
 ## 浏览器
 
-页面使用 HTML5、CSS Flexbox、Grid、媒体查询、SVG 和 `fetch`。这些是当前 Chrome、Firefox、Edge、Safari 都支持的写法，没有使用某一家浏览器的私有接口，也没有使用需要编译的前端框架。窄屏下导航收进菜单，算盘可以横向滑动。移动端至少看过首页、发展史、数学家、经典馆、算盘、留言和登录。
+页面使用 HTML5、CSS Flexbox、Grid、媒体查询、SVG 和 `fetch`。这些是当前 Chrome、Firefox、Edge、Safari 都支持的写法，没有使用某一家浏览器的私有接口，也没有使用需要编译的前端框架。窄屏下导航收进菜单，算盘可以横向滑动。手机端可用 tools/preview.html 切换预览宽度。
 
 ## 数据表
 

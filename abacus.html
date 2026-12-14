@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/abacus.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar">
@@ -56,24 +57,23 @@
     </section>
     <section class="exhibit-note" data-entry data-kind="exhibit" data-slug="abacus">
         <p id="entryStatus" class="entry-status" role="status"></p>
-        <h2>器物与算法</h2>
+
         <section class="block block-source">
-            <h2>史料说明</h2>
-            <p data-field="sourceNote">算盘的史料边界。《数术记遗》列举过“珠算”，年代学界仍有讨论。常见的上二下五算盘，宋元以后逐渐定型、明代广泛使用。</p>
-            <blockquote data-field="sourceText">旧题汉徐岳、北周甄鸾注的《数术记遗》列举过“珠算”，这部书的年代学界仍有讨论。今天常见的上二下五算盘，是宋元以后逐渐定型、明代广泛使用的工具。算经里的大算题，主要仍用算筹。珠算于 2013 年列入联合国教科文组织人类非物质文化遗产代表作名录。</blockquote>
+            <h2>珠算简史</h2>
+            <p data-field="sourceText">算筹靠摆放位置记录数值，算盘把数位固定在一列列档上。明代程大位的《算法统宗》收录了大量珠算方法，涉及田亩、商贸和日常收支。</p>
         </section>
         <section class="block block-modern">
-            <h2>现代释义</h2>
-            <div data-field="modernText" data-multiline="1">上珠每颗计五，下珠每颗计一，只有靠梁的算珠计入读数。最右一档是个位，向左依次是十位、百位。满十时，先在左邻一档加一，再从本档减去十。</div>
+            <h2>珠算规则</h2>
+            <div data-field="modernText" data-multiline="1">靠梁的上珠每颗计五，下珠每颗计一。最右一档是个位，向左依次为十位、百位。某档满十时，将本档减去十，再向左一档加一。</div>
         </section>
         <section class="block block-demo">
-            <h2>辅助演示</h2>
-            <p data-field="demoNote">先拨出六，再在十位拨入一颗下珠。试着在上方的算盘上拨出十六。</p>
+            <h2>拨珠演示</h2>
+            <p data-field="demoNote">在个位拨下一颗上珠，拨上一颗下珠，再在十位拨入一颗下珠。</p>
             <figure class="demo-video">
                 <video controls playsinline preload="metadata" poster="assets/video/suanpan-poster.jpg" data-field-src="videoUrl" aria-label="算盘入门">
                     <source src="assets/video/suanpan.mp4" type="video/mp4">
                 </video>
-                <figcaption data-field="videoCaption">《算盘入门》　算经千年馆制 · 现代演示 · 24 秒</figcaption>
+                <figcaption data-field="videoCaption">《算盘入门》　现代演示 · 24 秒</figcaption>
             </figure>
         </section>
         <button id="favBtn" class="btn gap-top" type="button">收藏此页</button>

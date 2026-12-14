@@ -59,7 +59,7 @@
 
         SuanjingAPI.ready.then(function () {
             if (!SuanjingAPI.state.online) {
-                SuanjingUI.offlineNotice(notice, "留言需要连接本馆服务器。离线时仍可阅读本页展陈。");
+                SuanjingUI.offlineNotice(notice, "离线时无法留言。");
                 return;
             }
             if (!SuanjingAPI.state.user) {

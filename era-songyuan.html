@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a class="active" href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,17 +19,17 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">天元、四元与实用算法</p>
             <h1 data-field="title">宋元</h1>
-            <p class="summary" data-field="summary">宋元是算法传统的高峰。秦九韶、李冶、杨辉、朱世杰分别留下同余式、天元术、实用捷法和四元术。四个人的书不要合成一句“宋元数学”。算盘也在日用计算里逐渐普及。</p>
+            <p class="summary" data-field="summary">宋元时期，算书中既有便于传授的乘除捷法，也有求解复杂方程的筹算程序。秦九韶、李冶、杨辉和朱世杰各从不同问题入手。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="classics.html">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="天元地元人元物元"><circle cx="160" cy="110" r="28" fill="none" stroke="#c6a15b" stroke-width="2"/><text x="160" y="46" text-anchor="middle" fill="#8b3a32" font-size="18">天元</text><text x="160" y="196" text-anchor="middle" fill="#8b3a32" font-size="18">地元</text><text x="52" y="116" text-anchor="middle" fill="#8b3a32" font-size="18">人元</text><text x="268" y="116" text-anchor="middle" fill="#8b3a32" font-size="18">物元</text></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="天元地元人元物元"><circle cx="160" cy="110" r="28" fill="none" stroke="#c6a15b" stroke-width="2"/><text x="160" y="46" text-anchor="middle" fill="#8b3a32" font-size="18">天元</text><text x="160" y="196" text-anchor="middle" fill="#8b3a32" font-size="18">地元</text><text x="52" y="116" text-anchor="middle" fill="#8b3a32" font-size="18">人元</text><text x="268" y="116" text-anchor="middle" fill="#8b3a32" font-size="18">物元</text></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">以下分别节引两部著作。秦九韶《数书九章》成于 1247 年，李冶《测圆海镜》序。</p><blockquote data-field="sourceText">秦九韶《数书九章》术文节引：置奇右上，定居右下，天元一于左上。
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">秦九韶《数书九章》与李冶《测圆海镜》序节选</p><blockquote data-field="sourceText">秦九韶《数书九章》术文节引：置奇右上，定居右下，天元一于左上。
 
 李冶《测圆海镜》序：故谓数为难穷，斯可；谓数为不可穷，斯不可。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】宋元并不是只有一种数学。北方的李冶用天元术列方程，南方的秦九韶整理大衍求一术和正负开方，杨辉重视可以教、可以用的算法，朱世杰把未知数扩到四个。他们大约前后相接，但书的体例和问题完全不同。</p><p>【主要成就】大衍求一术处理一次同余式组；正负开方处理高次方程的数值根；天元术用一个未知数列方程；四元术按天、地、人、物布列。杨辉记录贾宪已经在用的三角数表，并整理乘除捷法。算盘的普及比这些算经晚，算筹仍是这几部书的主要计算工具。</p><p>【原文与释义】秦九韶引文里的“右上”“左上”是算筹的位置，不是修辞。李冶的序讨论数能不能穷尽，不是一道算题。两段话必须分开，不能连成一个人的口吻。杨辉在三角数表的图注中提到了贾宪的工作。</p><p>【影响与意义】这四部书让中国的算法传统在十三、十四世纪达到可以教、可以算、可以消元的高度。后来传入朝鲜、日本的，也往往是这套实用传统，而不是某一个人的全集。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">用天、地、人、物表示四个未知数。片中的简化算例用现代方程演示消元，古代筹式另有布列方法。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/siyuan-poster.jpg" data-field-src="videoUrl" aria-label="《四元术》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/siyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《四元术》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>秦九韶用大衍求一术处理余数之间的关系。李冶在圆城测量中设立天元，把图上不同的线段化为含有同一未知量的式子。</p><p>杨辉整理开方数表和乘除算法，为学习者留下逐步演算的例子。到了朱世杰的《四元玉鉴》，同一问题可以同时设立四个未知量，再逐步消元求解。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">用天、地、人、物表示四个未知数。片中的简化算例用现代方程演示消元，古代筹式另有布列方法。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/siyuan-poster.jpg" data-field-src="videoUrl" aria-label="《四元术》　现代演示 · 24 秒"><source src="assets/video/siyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《四元术》　现代演示 · 24 秒</figcaption></figure></section>
                 <ul class="point-list" data-field-list="points"><li>秦九韶《数书九章》</li><li>李冶《测圆海镜》</li><li>杨辉的实用算法与朱世杰四元术</li></ul>
             </div>
         </div>

@@ -101,15 +101,17 @@ function diagram(type) {
             + "</svg>";
     }
     if (type === "island") {
-        return "<svg class=\"math-svg\" viewBox=\"0 0 320 180\" role=\"img\" aria-label=\"两表测岛示意\">"
-            + "<polygon points=\"250,28 286,78 214,78\" fill=\"rgba(139,58,50,0.15)\" stroke=\"#8b3a32\"/>"
-            + "<line x1=\"70\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#c6a15b\"/>"
-            + "<line x1=\"90\" y1=\"150\" x2=\"90\" y2=\"78\" stroke=\"#8b3a32\" stroke-width=\"3\"/>"
-            + "<line x1=\"170\" y1=\"150\" x2=\"170\" y2=\"78\" stroke=\"#8b3a32\" stroke-width=\"3\"/>"
-            + "<text x=\"90\" y=\"170\" text-anchor=\"middle\" fill=\"#5c4636\" font-size=\"14\">前表</text>"
-            + "<text x=\"170\" y=\"170\" text-anchor=\"middle\" fill=\"#5c4636\" font-size=\"14\">后表</text>"
-            + "<text x=\"250\" y=\"98\" text-anchor=\"middle\" fill=\"#8b3a32\" font-size=\"14\">岛</text>"
-            + "</svg>";
+        return `<svg class="math-svg" viewBox="0 0 320 194" role="img" aria-label="两次观测的视线均通过杆顶与岛峰，示意图不按比例绘制">
+          <path d="M10 145L30 25 62 145Z" fill="#769587"/>
+          <path d="M8 145H310" stroke="#644631" stroke-width="2"/>
+          <path d="M150 145V115M222 145V115" stroke="#4d3728" stroke-width="5"/>
+          <path d="M30 25L190 145" stroke="#973828" stroke-width="2"/>
+          <path d="M30 25L286 145" stroke="#204e48" stroke-width="2"/>
+          <circle cx="190" cy="145" r="4" fill="#973828"/><circle cx="286" cy="145" r="4" fill="#204e48"/>
+          <g font-size="14" fill="#463522" text-anchor="middle">
+            <text x="30" y="18">岛峰</text><text x="150" y="164">前表</text><text x="222" y="164">后表</text>
+            <text x="190" y="185">初测</text><text x="286" y="185">复测</text>
+          </g></svg>`;
     }
     if (type === "abacus") {
         return "<svg class=\"math-svg\" viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"上二下五示意\">"
@@ -185,6 +187,7 @@ function render(item) {
         + "    <link rel=\"stylesheet\" href=\"css/global.css\">\n"
         + "    <link rel=\"stylesheet\" href=\"css/navbar.css\">\n"
         + "    <link rel=\"stylesheet\" href=\"css/site.css\">\n"
+        + "    <link rel=\"stylesheet\" href=\"css/scroll.css\">\n"
         + "</head>\n<body>\n"
         + nav(meta.active) + "\n"
         + "<main class=\"article-page page-pattern\">\n"
@@ -199,12 +202,12 @@ function render(item) {
         + "        </header>\n"
         + "        <div class=\"sheet-grid\">\n"
         + "            <div class=\"sheet-side\">" + figure
-        + (picture ? "<div class=\"diagram-wrap\"><p>辅助演示图</p>" + picture + "</div>" : "")
+        + (picture ? "<div class=\"diagram-wrap\"><p>数学图解</p>" + picture + "</div>" : "")
         + "</div>\n"
         + "            <div class=\"sheet-body\">\n"
-        + "                <section class=\"block block-source\"><h2>史料原文</h2><p class=\"source-note\" data-field=\"sourceNote\">" + escapeHtml(item.sourceNote) + "</p><blockquote data-field=\"sourceText\">" + escapeHtml(item.sourceText) + "</blockquote></section>\n"
-        + "                <section class=\"block block-modern\"><h2>现代释义</h2><div data-field=\"modernText\" data-multiline=\"1\">" + paragraphs(item.modernText) + "</div></section>\n"
-        + "                <section class=\"block block-demo\"><h2>辅助演示</h2><p data-field=\"demoNote\">" + escapeHtml(item.demoNote) + "</p>"
+        + "                <section class=\"block block-source\"><h2>" + (item.slug === "xia" ? "记数材料" : "原文选读") + "</h2><p class=\"source-note\" data-field=\"sourceNote\">" + escapeHtml(item.sourceNote) + "</p><blockquote data-field=\"sourceText\">" + escapeHtml(item.sourceText) + "</blockquote></section>\n"
+        + "                <section class=\"block block-modern\"><h2>" + (item.slug === "xia" ? "算筹记数" : "原文释义") + "</h2><div data-field=\"modernText\" data-multiline=\"1\">" + paragraphs(item.modernText) + "</div></section>\n"
+        + "                <section class=\"block block-demo\"><h2>原理演示</h2><p data-field=\"demoNote\">" + escapeHtml(item.demoNote) + "</p>"
         + videoFigure(item) + "</section>\n"
         + "                <ul class=\"point-list\" data-field-list=\"points\">" + points(item.points) + "</ul>\n"
         + "            </div>\n"

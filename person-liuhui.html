@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a href="history.html">发展史</a><a class="active" href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,15 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">魏晋 · 263 年注《九章算术》</p>
             <h1 data-field="title">刘徽</h1>
-            <p class="summary" data-field="summary">魏晋数学家。魏景元四年（263 年）为《九章算术》作注，用出入相补说明面积和体积，并提出割圆术。籍贯和生年没有把握，本馆不补一个精确年份。</p>
+            <p class="summary" data-field="summary">魏景元四年（263），刘徽为《九章算术》作注。他在一道道算题旁追问算法的依据，留下了割圆、拼补和测量的几何论证。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="classics.html#circle">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><figure class="portrait"><img data-field-src="imageUrl" src="assets/images/mathematicians/liuhui.jpg" alt="刘徽"><figcaption data-field="imageCaption">后世绘制的人物画像，只帮助辨认专题，不是当时留下的写真。</figcaption></figure><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
+            <div class="sheet-side"><figure class="portrait"><img data-field-src="imageUrl" src="assets/images/mathematicians/liuhui.jpg" alt="刘徽"><figcaption data-field="imageCaption">刘徽 · 后世人物形象示意</figcaption></figure><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">刘徽《九章算术注》圆田术注。这是他解释割圆的原话。圆田术正文“半周半径相乘得积步”是《九章》旧文，不是注。</p><blockquote data-field="sourceText">割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。
-术曰：半周半径相乘得积步。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】《九章算术》在东汉已经形成实用算法的总集。到了魏晋，刘徽觉得只背术文不够，于是作注，说明这些步骤为什么成立。注和正文要分开读：正文多是汉代已经流传的题目，注文才是刘徽的解释。他活动的可核对年代，是魏景元四年为《九章》作注。刘徽的籍贯有不同说法，生卒年亦难确考。</p><p>【主要成就】割圆术从圆内接正六边形开始，不断把边数加倍。边分得越细，多边形和圆之间空出的部分越少。他在注里给出圆周率 157/50，也就是 3.14，并说明还可以继续往下算。出入相补则用来拼合面积和体积：多出来的一块可以补进缺的一块。他还著《海岛算经》，用重差术测量不能到达的高度和距离。</p><p>【原文与释义】“割之弥细，所失弥少”说的是：割得越细，失掉的面积越少。后一句把这个过程说到极处，是早期的极限想法，但刘徽没有用今天的极限符号。圆田术“半周半径相乘得积步”相当于用半径乘半周长得到面积，和今天的 πr² 是同一类事实，写法仍是术文。</p><p>【影响与意义】有了注，读者可以回头检查每一步，而不必只记住口诀。祖冲之后来把圆周率的界限推得更紧，用的正是这种可以继续往下算的想法。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。片中采用现代公式计算，不能据此复原《缀术》。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">刘徽《九章算术注》卷一《方田》圆田术注</p><blockquote data-field="sourceText">割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。</blockquote></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>计算圆田面积时，刘徽从圆内接正六边形出发，依次作出正十二边形、正二十四边形。每添一轮顶点，直边与圆弧之间的空隙便缩小一层。引文里的“所失”，指的就是多边形尚未覆盖的面积。</p><p>刘徽还用“出入相补”解释面积关系。一块图形经过分割和移补，只要各部分没有重叠或遗漏，总面积便保持不变。这一思路让读者能从图形的变化中看清计算的依据。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。边数越多，两者的面积差越小。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　现代演示 · 24 秒</figcaption></figure></section>
                 <ul class="point-list" data-field-list="points"><li>割圆术与出入相补</li><li>注《九章算术》（263 年）</li><li>《海岛算经》重差术</li></ul>
             </div>
         </div>

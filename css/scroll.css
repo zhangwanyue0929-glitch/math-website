@@ -1,0 +1,130 @@
+/* 算经千年 · 绢本与鎏金 */
+:root{
+ --paper:#e6d4ae;--card:#e7d3a9;--card-2:#efdfbd;--ink:#203934;--muted:#5e513b;
+ --red:#873322;--gold:#a6793e;--line:#a17d4866;--night:#142c29;--light:#f0d59e;
+ --silk:url("../assets/images/decorate/silk.svg");
+ --shadow:0 8px 28px #48290715;
+}
+body{background:var(--silk),linear-gradient(90deg,#8c64242c,transparent 12% 88%,#8c64242c),var(--paper)}
+.navbar,.navbar.nav-open nav{background:var(--night);border-color:#aa8656}
+.navbar{color:var(--light);box-shadow:0 4px 18px #1d171226}
+.navbar nav a{color:#f0e4c7}
+.navbar nav a.active,.navbar nav a:hover{color:#ffcf80}
+.navbar nav a:after,.nav-toggle span{background:#d7b374}
+.navbar.nav-open nav{border-radius:0 0 20px 20px}
+.logo:before{border-radius:7px}
+.hero{background:var(--night);color:#f3dfb7;border-bottom:2px solid #bc965f}
+.hero h1{color:#f1ce8d;text-shadow:0 3px 18px #14201f66}
+.hero-content:before{background:linear-gradient(#122b29 6%,#15332ffd 38%,#132c28b8 78%,#132a25ac),var(--river) 45% bottom/auto 72% no-repeat}
+.hero-content:after{border-color:#eac98e66;border-radius:24px 0 0 24px}
+.hero h1:after{border:1px solid #ecc999a3;border-radius:4px}
+.museum-name{color:#e4bc80}
+.hero-btn{background:#923526;border:1px solid #d7b274;border-radius:12px}
+.study{border-radius:48% 0 0 48% / 50% 0 0 50%;border-left:3px double #d5b57c;box-shadow:-18px 0 54px #08171655}
+.home-guide nav a:hover{transform:translateX(3px)}
+.colophon{background:var(--night);color:var(--light)}
+/* 画卷题签 */
+.mast:not(.history-title){padding:clamp(24px,3vw,50px) 5%;border:1px solid #ab894a;background:var(--night);border-radius:24px;color:var(--light);overflow:hidden;box-shadow:var(--shadow)}
+.mast:not(.history-title):before{inset:0;background:linear-gradient(90deg,#142e2bfF 1%,#142e2be3 37%,#142e2b19 95%),var(--river) 54% 59%/cover;opacity:.94}
+.mast p{color:#f2e1bc}
+.mast h1:after{display:none}
+.history-page .history-title{
+ margin-bottom:0;isolation:isolate;position:relative;overflow:hidden;
+ min-height:clamp(300px,29vw,570px);color:#f5d899;
+ background:var(--night);align-items:flex-start;
+}
+.history-title:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c2626f7,#183330bb 30%,#1c363217 70%),linear-gradient(transparent 66%,#102825dc),var(--river) 50% 68%/cover;transition:background-position 1s ease}
+.history-page[data-era=han] .history-title:before{background-position:0 0,0 0,50% 46%}
+.history-page[data-era=wei] .history-title:before{background-position:0 0,0 0,50% 80%}
+.history-page[data-era=nanbei] .history-title:before{background-position:0 0,0 0,50% 58%}
+.history-page[data-era=songyuan] .history-title:before{background-position:0 0,0 0,50% 95%}
+.history-title:after{content:"";position:absolute;top:12%;right:10%;width:clamp(120px,18vw,310px);aspect-ratio:1;border-radius:50%;border:1px solid #f7d391ba;box-shadow:0 0 0 9px #dcb16835,inset 0 0 0 5px #e8ba6525;pointer-events:none}
+.history-title h1{font-size:clamp(31px,4vw,72px)}
+.timeline-wrap{position:sticky;top:var(--nav-h);z-index:5;width:100%;background:var(--night);color:#f1deba;border-block:1px solid #c5a16a}
+.timeline{width:var(--wide);margin:0 auto;padding:16px 0 17px}
+.timeline:before{bottom:23px}
+.history-card{font-size:clamp(16px,1.6vw,23px);padding-bottom:20px}
+.history-card:after{border-radius:50%;background:#203b35;border-color:#c5a16a}
+.history-card:is(.is-selected,:hover){color:#ffd182}
+.history-card.is-selected:after{background:#d49755;border-color:var(--night);outline-color:#d8a45b}
+.history-detail{margin:48px auto 0}
+.history-detail h2 small{display:block;font:16px/1.5 var(--song);color:var(--red);margin-top:10px;letter-spacing:.12em}
+.history-detail h2,.history-detail>p,.person-copy,.person-photo{animation:reveal .42s ease-out}
+@keyframes reveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* 人物画廊 */
+.hall-container{grid-template-columns:1fr;gap:0}
+.people-list{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:36px;border-bottom:1px solid var(--line)}
+.person-btn{width:auto;border:0;border-radius:12px 12px 0 0}
+.person-btn.active{background:var(--night);color:var(--light)}
+.person-btn.active:before{border-radius:50%;width:6px;height:6px}
+.person-main{grid-template-columns:minmax(270px,37%) 1fr;max-width:930px;margin:auto;gap:9%}
+.person-main figure{margin:0;min-width:0;text-align:center}
+.person-photo,.portrait img{display:block;border-radius:48% 48% 16px 16px / 26% 26% 16px 16px;outline:1px solid #aa8044;outline-offset:5px;border:3px solid #574125;object-position:50% 15%}
+#portraitCredit{font-size:13px;color:var(--muted);margin-top:16px}
+.person-copy h2{border-left:4px solid var(--red);padding-left:.45em}
+.achievement{border-block:1px solid var(--line);padding:0 0 18px}
+.achievement li{line-height:2}
+.person-more{margin-bottom:12px}
+/* 数学经典和器物 */
+.classic-btn{border-radius:10px 10px 0 0;padding:10px 12px}
+.classic-btn.active{background:var(--night);color:var(--light);border-color:#b78e52}
+#demo-container{border:1px solid var(--gold);border-radius:20px;box-shadow:var(--shadow);background-color:#ebdcb9;background-image:linear-gradient(#79603712 1px,transparent 1px),linear-gradient(90deg,#79603712 1px,transparent 1px),var(--silk);background-size:28px 28px,28px 28px,auto}
+#classic-source,.sheet .block-source,.exhibit-note .block-source{border-radius:12px;background:var(--silk),#e4cc9c;border-left:3px solid var(--gold);white-space:pre-line}
+#classic-source{color:#3f3223}
+.book-links li a{background:linear-gradient(90deg,#876835 3px,#203d38 3px 9px,#b19a68 9px 10px,#25463f 10px);color:#f0d7a3;border-radius:6px 14px 14px 6px;padding:22px 16px;box-shadow:0 4px #b09665}
+.book-links li a:hover{color:#ffce6b}
+.pascal-table td:not(:empty){border-radius:6px}
+.abacus-scroll,.board-shell{border-radius:18px;box-shadow:0 12px 24px #24160936}
+.abacus-scroll{background:linear-gradient(105deg,#5a3222,#945c38,#47281a)}
+.piece{border-radius:10px;font-family:var(--song)}
+#board{border-radius:11px}
+.abacus-panel,.puzzle-panel{background:var(--silk),#ecd9b2;border:1px solid var(--line);border-radius:18px;padding:25px}
+.abacus-panel span,.counter span{font:600 19px var(--song)}
+.abacus-panel button,.puzzle-panel button,#demo-container button{border-radius:10px}
+.exhibit-note .block-source{white-space:normal}
+.sheet,.panel,.auth-card,.exhibit-note,.catalog-card,.message-card,.record-card,.diagram-wrap,.notice,.entry-status,.win-banner{border-radius:18px;box-shadow:var(--shadow)}
+.sheet,.panel,.auth-card,.exhibit-note,.catalog-card,.message-card,.record-card{background:var(--silk),var(--card-2)}
+.sheet-head{border-radius:15px;background:linear-gradient(90deg,#ecdbb9 10%,#ecdbb9e6 56%,#ecdbb944),var(--river) center 66%/cover}
+.sheet-body .block p,.exhibit-note .block p,.block-modern{line-height:2}
+.block-modern p+p{margin-top:1em}
+.block-source blockquote{color:#3e3222}
+.sheet-grid{column-gap:4%}
+.demo-video{padding:12px 12px 15px;border-radius:18px;background:var(--night);box-shadow:var(--shadow);overflow:hidden;max-width:min(680px,100%)}
+.demo-video video{border-radius:10px;border:0}
+.demo-video figcaption,.demo-video .film-link{color:var(--light);padding:0 6px}
+.demo-video figcaption{color:#e5d6b7}
+.btn,.admin-nav a,.inline-actions button,.small-btn,.pager button,.tabs button,textarea,select,input:is([type=text],[type=email],[type=password],[type=search],[type=number]){border-radius:10px}
+textarea,select,input:is([type=text],[type=email],[type=password],[type=search],[type=number]){background:#f3e6ca;color:var(--ink)}
+body:has(.auth-wrap){background:linear-gradient(#0a231eb3,#122621be),var(--river) center center/cover fixed}
+@media(max-width:960px){
+ .classic-menu{gap:1%}.classic-btn span{display:none}
+ .person-btn{font-size:18px;padding:13px 0}
+ .person-main{gap:6%}.history-detail{margin-top:32px}
+}
+@media(max-width:730px){.study{border-radius:0 0 50% 50% / 0 0 15% 15%;border:0;border-bottom:2px solid #bf9b5c}}
+@media(max-width:740px){
+ .hero-content:after{border-radius:16px}
+ .mast:not(.history-title):before{background:linear-gradient(90deg,#142c29ef,#142c29a8 67%,#142c294d),var(--river) 70% center/cover}
+ .mast:not(.history-title){padding:22px 6%;border-radius:18px}
+ .mast p{max-width:95%}
+ .history-page .history-title{min-height:254px}
+ .history-title:before{background-image:linear-gradient(90deg,#102c29e8,#11252542),linear-gradient(transparent 66%,#102825bc),var(--river)}
+ .history-title:after{display:none}
+ .history-title p{max-width:14em}
+ .history-card{font-size:15px;letter-spacing:0}.timeline{padding-top:12px}
+ .people-list{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:22px}
+ .person-btn{border-radius:10px;font-size:17px}
+ .classic-btn{padding:9px 6px}.classic-menu{justify-content:space-around}
+ .sheet-grid{gap:20px}
+ .sheet-head{background-image:linear-gradient(#efdfbddd,#efdfbddd),var(--river)}
+ .demo-video{padding:8px 8px 12px}
+ .abacus-panel,.puzzle-panel{padding:18px}
+ #historyVideo{width:100%}
+}
+@media(max-width:600px){
+ .person-main figure{width:min(62%,245px);margin:0 auto 16px}
+ .person-photo{float:none;width:100%;margin:0}.person-copy h2{font-size:28px}
+ .person-main{display:block}
+ .book-links ul{display:grid;grid-template-columns:1fr 1fr}.book-links li a{font-size:16px;padding:16px 6px 16px 12px}
+ .classic-btn strong{font-size:16px;letter-spacing:0}
+}

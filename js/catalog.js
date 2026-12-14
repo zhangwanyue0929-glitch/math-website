@@ -77,7 +77,7 @@
             render(data.items, data.totalPages);
         }).catch(function () {
             online = false;
-            SuanjingUI.offlineNotice(notice, "目录接口暂时不可用，已改回静态分页。");
+            SuanjingUI.offlineNotice(notice, "当前显示离线目录。");
             loadLocal();
         });
     }
@@ -90,9 +90,7 @@
 
     SuanjingAPI.ready.then(function () {
         online = SuanjingAPI.state.online;
-        SuanjingUI.offlineNotice(notice, online
-            ? "当前按数据库分页。后台修改展项后，刷新即可看到新文字。"
-            : "服务器未连接。下面按随网站发布的静态目录分页，阅读不受影响。");
+
         load();
     });
 })();

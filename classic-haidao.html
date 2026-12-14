@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a class="active" href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,26 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">刘徽的重差术</p>
             <h1 data-field="title">海岛算经</h1>
-            <p class="summary" data-field="summary">原是刘徽《九章算术注》的第十卷，后来单行。用两根表杆测量不能到达的海岛高度和距离。第一问给出岛高四里五十五步。图上的比例不是实测比例。</p>
+            <p class="summary" data-field="summary">《海岛算经》第一问记述了怎样在岸上测出海岛的高度和距离。观测者只需两根等高的标杆和几段可以在地面量取的距离。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="person-liuhui.html">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 180" role="img" aria-label="两表测岛示意"><polygon points="250,28 286,78 214,78" fill="rgba(139,58,50,0.15)" stroke="#8b3a32"/><line x1="70" y1="150" x2="300" y2="150" stroke="#c6a15b"/><line x1="90" y1="150" x2="90" y2="78" stroke="#8b3a32" stroke-width="3"/><line x1="170" y1="150" x2="170" y2="78" stroke="#8b3a32" stroke-width="3"/><text x="90" y="170" text-anchor="middle" fill="#5c4636" font-size="14">前表</text><text x="170" y="170" text-anchor="middle" fill="#5c4636" font-size="14">后表</text><text x="250" y="98" text-anchor="middle" fill="#8b3a32" font-size="14">岛</text></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 194" role="img" aria-label="两次观测的视线均通过杆顶与岛峰，示意图不按比例绘制">
+          <path d="M10 145L30 25 62 145Z" fill="#769587"/>
+          <path d="M8 145H310" stroke="#644631" stroke-width="2"/>
+          <path d="M150 145V115M222 145V115" stroke="#4d3728" stroke-width="5"/>
+          <path d="M30 25L190 145" stroke="#973828" stroke-width="2"/>
+          <path d="M30 25L286 145" stroke="#204e48" stroke-width="2"/>
+          <circle cx="190" cy="145" r="4" fill="#973828"/><circle cx="286" cy="145" r="4" fill="#204e48"/>
+          <g font-size="14" fill="#463522" text-anchor="middle">
+            <text x="30" y="18">岛峰</text><text x="150" y="164">前表</text><text x="222" y="164">后表</text>
+            <text x="190" y="185">初测</text><text x="286" y="185">复测</text>
+          </g></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">《海岛算经》第一问。单位：1 步为 6 尺，1 里为 300 步。可对读中国哲学书电子化计划《海岛算经》。</p><blockquote data-field="sourceText">今有望海岛，立两表齐高三丈，前后相去千步，令后表与前表参相直。从前表却行一百二十三步，人目着地取望岛峰，与表末参合。从后表却行一百二十七步，人目着地取望岛峰，亦与表末参合。问岛高及去表各几何？答曰：岛高四里五十五步，去表一百二步。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】重差术原来附在刘徽的《九章》注后面，因为测量“望海岛”这类不能到达的目标，需要在勾股之外再加一套两次观测。后来这一卷单行，称为《海岛算经》。</p><p>【主要成就】第一问把条件写得很具体：两表都高三丈，相距一千步，两次退行分别是一百二十三步和一百二十七步。答案是岛高四里五十五步，离表一百零二步。重差的意思是：用两次测量的差，求出不可到达的高度和距离。表高、表距、退行步数都可以在地面上量到，不必渡海。</p><p>【原文与释义】用今天的话说，它依赖相似的直角三角形。刘徽没有用“相似”这个现代名词。本馆在释义里写明对应关系，原文栏仍保留题目的原有问法。一说后世传本的步数有校勘差异，本馆采用常见传本的这一组数字，并鼓励对读原书。</p><p>【影响与意义】重差把“不能到达”变成“可以计算”。后来的测量传统，包括更复杂的望山、望谷，都沿着两次或多次观测的差来做。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">以两根等高的测杆为例，观察两次观测的退步差。为便于演示，片中另设数值，纵横比例不同。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/haidao-poster.jpg" data-field-src="videoUrl" aria-label="《海岛测高》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/haidao.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《海岛测高》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
-                <ul class="point-list" data-field-list="points"><li>重差术：用两次测量的差</li><li>第一问给出岛高四里五十五步</li><li>后来从《九章》注中分出单行</li></ul>
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">刘徽《海岛算经》第一问（四库全书本，节选）</p><blockquote data-field="sourceText">今有望海岛，立两表，齐高三丈，前后相去千步，令后表与前表参相直。……问岛高及去表各几何？答曰：岛高四里五十五步，去表一百二里一百五十步。</blockquote></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>两根标杆相距一千步，各高三丈，合五步。观测者分别从前杆和后杆退行一百二十三步和一百二十七步，伏地望向岛峰。两次视线都恰好经过相应的杆顶，退行距离相差四步。</p><p>两组相似三角形给出相同的比例。岛峰高出杆顶的部分为 5 × 1000 ÷ 4 = 1250 步，加上杆高，岛高为 1255 步。前杆到海岛的水平距离为 123 × 1000 ÷ 4 = 30750 步。</p><p>按一里三百步换算，岛高四里五十五步，距前杆一百二里一百五十步。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">图中两条视线交于岛峰。短片另取杆高两步、杆距十步的简例，图形不按实际比例绘制。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/haidao-poster.jpg" data-field-src="videoUrl" aria-label="《海岛测高》　现代演示 · 24 秒"><source src="assets/video/haidao.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《海岛测高》　现代演示 · 24 秒</figcaption></figure></section>
+                <ul class="point-list" data-field-list="points"><li>表高五步，表距千步</li><li>岛高 1255 步</li><li>岛距前表 30750 步</li></ul>
             </div>
         </div>
     </article>

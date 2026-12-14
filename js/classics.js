@@ -1,6 +1,6 @@
 /**
  * 数学经典馆：勾股定理、杨辉三角、割圆术。
- * 图形用 SVG，方便缩放，也方便在答辩时指出每一条边对应的量。
+ * 图形用 SVG，方便缩放。
  * 条目数据集中在 classics 里，以后可以从接口替换，不必改布局。
  */
 (function () {
@@ -8,19 +8,9 @@
         gougu: {
             kicker: "中国古代数学实验",
             title: "勾股定理",
-            text: "中国古代把直角三角形中较短的直角边称为“勾”，较长的直角边称为“股”，斜边称为“弦”。勾平方与股平方相加，等于弦平方。",
-            detail: "勾股定理来自土地丈量、城墙高度和河宽一类实际问题。《周髀算经》已有“勾三股四弦五”，《九章算术》勾股章则把多种测量问题收成可以计算的算法。",
-            sourceNote: "《九章算术》勾股术。特例“勾三股四弦五”已见于《周髀算经》。",
-            sourceText: "勾股术曰：勾股各自乘，并而开方除之，即弦。",
             bookHref: "classic-jiuzhang.html",
             bookLabel: "阅读《九章算术》",
             video: "assets/video/gougu.mp4",
-            videoCaption: "《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒",
-            points: [
-                "把图形和数值连在一起，是古代测量术的基本工具。",
-                "可以估算不能直接到达的距离，例如隔河测宽。",
-                "在《九章算术》“勾股”章里形成了成套的问题和算法。"
-            ],
             html: ''
                 + '<div class="gougu-box">'
                 + '  <svg class="math-svg" id="gouguSvg" viewBox="0 0 320 230" role="img" aria-label="勾股形">'
@@ -39,19 +29,9 @@
         yanghui: {
             kicker: "《详解九章算法》中的三角数表",
             title: "杨辉三角",
-            text: "杨辉三角层层相加：每个数等于它肩上左右两数之和。它同时是组合数和二项式展开的系数表。",
-            detail: "在中国数学里，这张表常用于开方作法。第 n 行从 0 数起，第 k 个数就是从 n 个里取 k 个的方法数。",
-            sourceNote: "杨辉所录“开方作法本源”图注。他写明这张表贾宪已经在用。",
-            sourceText: "出释锁算书，贾宪用此术。",
             bookHref: "person-yanghui.html",
             bookLabel: "阅读杨辉专题",
             video: "assets/video/yanghui.mp4",
-            videoCaption: "《杨辉三角》　算经千年馆制 · 现代演示 · 24 秒",
-            points: [
-                "每一行的和都是 2 的幂。",
-                "斜着读，可以看到自然数、三角数等数列。",
-                "一张表里同时有递推、组合和二项展开。"
-            ],
             html: ''
                 + '<div class="pascal-control">'
                 + '  <button id="lessRows" type="button">减少行数</button>'
@@ -63,19 +43,9 @@
         circle: {
             kicker: "刘徽割圆术与圆周率逼近",
             title: "割圆术",
-            text: "割圆术用圆内接正多边形逼近圆。边数越多，多边形周长越接近圆周长，得到的圆周率就越精细。",
-            detail: "刘徽注解《九章算术》时从正六边形开始，不断把边数加倍，说“割之弥细，所失弥少”。这是极限思想的早期表达。",
-            sourceNote: "刘徽《九章算术注》圆田术注。",
-            sourceText: "割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。",
             bookHref: "person-liuhui.html",
             bookLabel: "阅读刘徽专题",
             video: "assets/video/geyuan.mp4",
-            videoCaption: "《割圆术》　算经千年馆制 · 现代演示 · 24 秒",
-            points: [
-                "用算得出的直线段去逼近曲线。",
-                "边数加倍以后，误差明显变小。",
-                "为后来更密的圆周率准备了方法，但《缀术》已经失传。"
-            ],
             html: ''
                 + '<div class="circle-demo">'
                 + '  <svg class="math-svg" id="circleSvg" viewBox="0 0 320 320" role="img" aria-label="割圆示意">'
@@ -94,7 +64,10 @@
     if (window.SUANJING_ESSAYS) {
         ["gougu", "yanghui", "circle"].forEach(function (key) {
             var extra = window.SUANJING_ESSAYS["EXHIBIT:" + key];
-            if (extra && extra.videoCaption) classics[key].videoCaption = extra.videoCaption;
+            Object.assign(classics[key], {
+                videoCaption: extra.videoCaption, text: extra.summary, detail: extra.modernText,
+                sourceText: extra.sourceText, sourceNote: extra.sourceNote, points: extra.points.split("\n")
+            });
         });
     }
 

@@ -12,7 +12,7 @@
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
-            SuanjingUI.offlineNotice(status, "这条展项要连接服务器才能打开。已经做好静态页面的专题，可以从馆藏目录进入。");
+            SuanjingUI.offlineNotice(status, "该展项需在线查看。请从馆藏目录选择其他展项。");
             return;
         }
         if (!/^[a-z]+$/.test(kind) || !/^[a-z0-9-]{1,40}$/.test(slug)) {
@@ -52,7 +52,7 @@
             String(item.points || "").split(/\n/).forEach(function (part) {
                 if (part.trim()) list.appendChild(SuanjingUI.el("li", "", part.trim()));
             });
-            SuanjingUI.offlineNotice(status, "这条展项来自数据库。");
+            status.textContent = "";
             if (window.SuanjingComments) {
                 SuanjingComments.bind(document.getElementById("exhibitComments"), kind, slug);
             }

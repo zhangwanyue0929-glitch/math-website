@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/mathematicians.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar">
@@ -30,7 +31,7 @@
 </header>
 
 <main class="hall page-plain">
-    <header class="hall-title mast"><h1>历代数学家</h1><p>从传世著述中，读懂一位算家的毕生所问。</p></header>
+    <header class="hall-title mast"><h1>历代数学家</h1><p>从割圆到列方程，六位算家各有求解之道。</p></header>
     <div class="hall-container">
         <aside class="people-list" aria-label="数学家列表">
             <button class="person-btn active" type="button" data-person="zuchongzhi">祖冲之</button>
@@ -42,10 +43,10 @@
 
         <section class="person-detail" aria-live="polite">
             <div class="person-main">
-                <img id="person-image" class="person-photo" src="assets/images/mathematicians/zuchongzhi.jpg" alt="祖冲之">
+                <figure><img id="person-image" class="person-photo" src="assets/images/mathematicians/zuchongzhi.jpg" alt="祖冲之"><figcaption id="portraitCredit">祖冲之 · 后世人物形象示意</figcaption></figure>
                 <div class="person-copy">
                     <h2 id="person-name">祖冲之</h2>
-                    <p id="person-text">南北朝数学家、天文学家。史书记载他把圆周率夹在 3.1415926 与 3.1415927 之间，并给出密率 355/113、约率 22/7。</p>
+                    <p id="person-text">祖冲之在南朝宋、齐之际从事历法与数学研究。他给出的圆周率上下界，彼此只相差千万分之一。</p>
                     <div id="person-achievement" class="achievement">
                         <h3>代表成就</h3>
                         <ul>
@@ -61,16 +62,17 @@
                 <video id="personVideoEl" controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" aria-label="割圆术">
                     <source src="assets/video/geyuan.mp4" type="video/mp4">
                 </video>
-                <figcaption id="personVideoCaption">《割圆术》　算经千年馆制 · 现代演示 · 24 秒</figcaption>
+                <figcaption id="personVideoCaption">《割圆术》　现代演示 · 24 秒</figcaption>
             </figure>
         </section>
     </div>
-    <p class="hall-extra">人物图像为后世绘制或示意，李冶以题名印代像。　<a href="catalog.html">馆藏目录</a></p>
+    <p class="hall-extra"><a href="catalog.html">馆藏目录</a></p>
 </main>
 
 <script src="js/api.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/exhibit-essays.js"></script>
+<script src="js/content-data.js"></script>
 <script src="js/demo-videos.js"></script>
 <script src="js/mathematicians.js"></script>
 </body>

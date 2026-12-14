@@ -34,7 +34,7 @@
         { id: "s4", name: "兵", x: 3, y: 4, w: 1, h: 1 }
     ];
 
-    var START_TEXT = "拖动棋子滑进空格，一次可连走多格，记为一步。也可以轻点只有一个方向可走的棋子。曹操到达底部正中的出口即通关。";
+    var START_TEXT = "将左下角的兵向右滑一格。只有一个方向可走时，也可以轻点棋子。";
 
     var board = document.getElementById("board");
     var shell = document.querySelector(".board-shell");
@@ -135,7 +135,7 @@
     function paintSaveHint(best) {
         if (!saveHint || !window.SuanjingAPI) return;
         if (!SuanjingAPI.state.online || !SuanjingAPI.state.user) {
-            saveHint.textContent = "游客可以游玩。登录后，通关步数会记在你的账号里。";
+            saveHint.textContent = "登录后可保存最佳成绩。";
             return;
         }
         if (best) saveHint.textContent = "已登录。你的最少步数是 " + best + "。";
@@ -169,7 +169,7 @@
         moveCountEl.textContent = String(moves);
         renderPieces();
         if (!won) {
-            setMessage(piece.name + "移动成功。继续为曹操打开向下的出口。");
+            setMessage(piece.name + "已移动。");
             checkWin();
         }
         return true;

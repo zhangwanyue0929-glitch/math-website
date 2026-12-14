@@ -20,7 +20,7 @@
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
-            say("服务器未连接。注册、登录和找回密码需要先在本机启动 Node 服务。页面本身没有坏。");
+            say("服务器未连接。账号服务暂不可用。");
             Array.prototype.forEach.call(form.querySelectorAll("button"), function (button) {
                 button.disabled = true;
             });

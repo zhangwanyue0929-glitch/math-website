@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a href="history.html">发展史</a><a class="active" href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,16 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">南北朝 · 429—500</p>
             <h1 data-field="title">祖冲之</h1>
-            <p class="summary" data-field="summary">南北朝数学家、天文学家。史书把他的圆周率夹在盈、朒两限之间，并记下密率 355/113、约率 22/7。代表作《缀术》已佚，演算步骤不能替他补写。</p>
+            <p class="summary" data-field="summary">祖冲之在南朝宋、齐之际从事历法与数学研究。他给出的圆周率上下界，彼此只相差千万分之一。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="classics.html#circle">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><figure class="portrait"><img data-field-src="imageUrl" src="assets/images/mathematicians/zuchongzhi.jpg" alt="祖冲之"><figcaption data-field="imageCaption">后世绘制的人物画像，只帮助辨认专题，不是当时留下的写真。</figcaption></figure><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
+            <div class="sheet-side"><figure class="portrait"><img data-field-src="imageUrl" src="assets/images/mathematicians/zuchongzhi.jpg" alt="祖冲之"><figcaption data-field="imageCaption">祖冲之 · 后世人物形象示意</figcaption></figure><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">《隋书·律历志》备数。下面是节引，不是《缀术》原文。《缀术》在唐代曾列为算学教材，后来失传。生年有 429 与 427 两说，本馆取 429—500。</p><blockquote data-field="sourceText">宋末，南徐州从事史祖冲之更开密法，以圆径一亿为一丈，圆周盈数三丈一尺四寸一分五厘九毫二秒七忽，朒数三丈一尺四寸一分五厘九毫二秒六忽，正数在盈朒二限之间。密率，圆径一百一十三，圆周三百五十五。约率，圆径七，周二十二。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】祖冲之生活在南朝宋、齐之间，曾任南徐州从事史。那个时代的历法既要合天，也牵涉朝廷的正朔。他编订《大明历》，把岁差引进历算。数学上，他接过刘徽的割圆思路，把圆周率的上下界推到小数第七位。《隋书》没有记载他在计算中使用了多少边的多边形。</p><p>【主要成就】上引《隋书》把直径定为一丈，再分成一亿份去量圆周。盈数是偏大的一界，朒数是偏小的一界，真值夹在中间，所以今天写成 3.1415926 &lt; π &lt; 3.1415927。密率 355/113 和约率 22/7 是两个分数。355/113 很密，直到十六世纪欧洲才再次广泛使用同等精度的分数，这是后话，不是南朝文献里的比较。</p><p>【原文与释义】“正数在盈朒二限之间”是史官的记录，不是祖冲之的自述。密率、约率也是《隋书》的用语。儿子祖暅的“幂势既同，则积不容异”见于唐代李淳风的《九章算术》注。</p><p>【影响与意义】盈朒二限让近似值带着误差范围，这比只给一个“约多少”更可复核。密率后来成为教材里的名数，但名数不能代替已经失传的《缀术》。失传就要直说。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。片中采用现代公式计算，不能据此复原《缀术》。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
-                <ul class="point-list" data-field-list="points"><li>盈朒二限：3.1415926 &lt; π &lt; 3.1415927</li><li>密率 355/113，约率 22/7</li><li>《缀术》已佚，生年有 429 与 427 两说</li></ul>
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">《隋书》卷十六《律历志上》节选</p><blockquote data-field="sourceText">宋末，南徐州从事史祖冲之更开密法，以圆径一亿为一丈，圆周盈数三丈一尺四寸一分五厘九毫二秒七忽，朒数三丈一尺四寸一分五厘九毫二秒六忽，正数在盈朒二限之间。密率，圆径一百一十三，圆周三百五十五。约率，圆径七，周二十二。</blockquote></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>“盈”指偏多，“朒”指不足。把书中的圆周长与直径换算成今天的小数，圆周率便落在 3.1415926 与 3.1415927 之间。给出上下界，读者既知道圆周率约是多少，也能判断近似值的精度。</p><p>祖冲之还给出两种便于计算的分数。约率 22／7 便于心算，密率 355／113 则与圆周率更为接近。他的数学著作《缀术》已经失传，求得上下界的详细过程仍难确知。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。边数越多，两者的面积差越小。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　现代演示 · 24 秒</figcaption></figure></section>
+                <ul class="point-list" data-field-list="points"><li>圆周率的上下界</li><li>密率 355／113 与约率 22／7</li><li>《大明历》与《缀术》</li></ul>
             </div>
         </div>
     </article>

@@ -122,7 +122,7 @@
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
-            SuanjingUI.offlineNotice(notice, "个人中心需要连接本馆服务器。离线时没有收藏、留言和浏览记录可以读取。");
+            SuanjingUI.offlineNotice(notice, "连接后可查看收藏、留言和浏览记录。");
             return;
         }
         if (!SuanjingAPI.state.user) {

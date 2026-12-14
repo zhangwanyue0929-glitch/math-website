@@ -34,7 +34,7 @@
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
-            SuanjingUI.offlineNotice(notice, "留言板需要连接本馆服务器。当前没有后端，所以不能读取或发表留言。其他展陈页面仍可离线阅读。");
+            SuanjingUI.offlineNotice(notice, "离线时无法读取或发表留言。");
             if (form) form.hidden = true;
             return;
         }

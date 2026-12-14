@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/puzzle.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar">
@@ -44,30 +45,29 @@
                 <strong id="moveCount">0</strong>
             </div>
             <p id="win" role="status">拖动棋子开始挑战。空格在棋盘底部正中，先为曹操让出向下通道。</p>
-            <p id="puzzleSaveHint" class="help">游客可以游玩。登录后，通关步数会记在你的账号里。</p>
+            <p id="puzzleSaveHint" class="help">登录后可保存最佳成绩。</p>
             <button id="restartPuzzle" type="button">重新开始</button>
         </aside>
     </section>
     <section class="exhibit-note" data-entry data-kind="exhibit" data-slug="puzzle">
         <p id="entryStatus" class="entry-status" role="status"></p>
-        <h2>棋局与走法</h2>
+
         <section class="block block-source">
-            <h2>游戏来源</h2>
-            <p data-field="sourceNote">民间滑块游戏，棋子名称取自三国故事。</p>
-            <blockquote data-field="sourceText">本展项没有对应的算经原文。棋局采用常见的“横刀立马”布局。</blockquote>
+            <h2>游戏规则</h2>
+            <p data-field="sourceText">棋盘共有二十格，十枚棋子占去十八格。棋子只能沿水平或竖直方向滑入空位，不能旋转、重叠或越过其他棋子。一次连续直移计为一步。</p>
         </section>
         <section class="block block-modern">
-            <h2>现代释义</h2>
-            <div data-field="modernText" data-multiline="1">棋盘有二十格，十枚棋子占去十八格。每次沿直线把一枚棋子移入空位，不能旋转，也不能越过其他棋子。一次连续直移计为一步。把曹操移到最下方正中的出口，即可过关。</div>
+            <h2>棋局与最短路径</h2>
+            <div data-field="modernText" data-multiline="1">每种棋局都可以看成一个点。两种棋局若只需一步就能互相转换，便在两点间连一条线。寻找最少步数的解法，相当于在这张图上寻找从开局到出口的最短路径。</div>
         </section>
         <section class="block block-demo">
-            <h2>辅助演示</h2>
-            <p data-field="demoNote">从横刀立马的布局出发，跟随前五步观察两个空格怎样移动。</p>
+            <h2>开局演示</h2>
+            <p data-field="demoNote">观察开局的前五步，看看两个空位如何从棋盘底部移到中间。</p>
             <figure class="demo-video">
                 <video controls playsinline preload="metadata" poster="assets/video/huarong-poster.jpg" data-field-src="videoUrl" aria-label="华容道">
                     <source src="assets/video/huarong.mp4" type="video/mp4">
                 </video>
-                <figcaption data-field="videoCaption">《华容道》　算经千年馆制 · 现代演示 · 24 秒</figcaption>
+                <figcaption data-field="videoCaption">《华容道》　现代演示 · 24 秒</figcaption>
             </figure>
         </section>
         <button id="favBtn" class="btn gap-top" type="button">收藏此页</button>

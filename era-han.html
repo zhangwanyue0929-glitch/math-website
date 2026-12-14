@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a class="active" href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,17 +19,17 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">《周髀算经》与《九章算术》</p>
             <h1 data-field="title">汉代</h1>
-            <p class="summary" data-field="summary">汉代形成了两部后来影响很大的书：《周髀算经》在天文测量里使用勾股，《九章算术》用九类问题组织算法。算法先写成可以执行的术文，证明多在后来的注里。</p>
+            <p class="summary" data-field="summary">汉代算学留下了两种观察数与形的视角。《周髀算经》借助表影讨论天文测量，《九章算术》则从田地、谷物、工程等日常事务中提炼算法。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="classics.html#gougu">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="勾三股四弦五示意"><polyline points="40,180 40,60 200,180 40,180" fill="rgba(139,58,50,0.08)" stroke="#8b3a32" stroke-width="3"/><text x="18" y="126" fill="#8b3a32" font-size="16">勾</text><text x="108" y="204" fill="#8b3a32" font-size="16">股</text><text x="124" y="112" fill="#8b3a32" font-size="16">弦</text></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 220" role="img" aria-label="勾三股四弦五示意"><polyline points="40,180 40,60 200,180 40,180" fill="rgba(139,58,50,0.08)" stroke="#8b3a32" stroke-width="3"/><text x="18" y="126" fill="#8b3a32" font-size="16">勾</text><text x="108" y="204" fill="#8b3a32" font-size="16">股</text><text x="124" y="112" fill="#8b3a32" font-size="16">弦</text></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">《九章算术》勾股术，可对读中国哲学书电子化计划《九章算术》。勾三股四弦五已见于《周髀算经》卷上。</p><blockquote data-field="sourceText">勾股术曰：勾股各自乘，并而开方除之，即弦。
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">《九章算术》卷九《勾股》与《周髀算经》卷上节选</p><blockquote data-field="sourceText">勾股术曰：勾股各自乘，并而开方除之，即弦。
 故折矩，以为勾广三，股修四，径隅五。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】汉代是算法成书的时代。张家山汉简《算数书》说明，西汉已经有成组的算题，不待《九章》才开始计算。《九章算术》大约在东汉定型，分成方田、粟米、衰分、少广、商功、均输、盈不足、方程、勾股九章。《周髀算经》的成书跨战国到汉代，既是算书也是天文书。</p><p>【主要成就】勾股术那句话就是今天的 a² + b² = c²，只是它被写成可以一步步执行的术文：勾、股分别自乘，相加，再开平方。《周髀》里的“勾广三，股修四，径隅五”是 3、4、5 这个特例。方程章则用分离系数和直除消元处理线性问题，和后来的矩阵消元是同一类数学对象，汉代没有矩阵这个词。</p><p>【原文与释义】“各自乘，并而开方除之”里的“开方除之”就是开平方。术文一般不先写证明，所以读汉代数学要习惯：先看题目和步骤，理由往往要到刘徽的注里才展开。《周髀》里的日高数字依赖当时的宇宙模型，不能当成现代天文测量。</p><p>【影响与意义】九章的分类后来成为中国算学的骨架。唐代把它和另一些书一起列为算学教材。分类稳定，题目可以换，步骤仍可复核。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">四个相同的直角三角形，能拼出多大的正方形？试着先算出中间留下的面积。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" data-field-src="videoUrl" aria-label="《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/gougu.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
-                <ul class="point-list" data-field-list="points"><li>《九章算术》九类算法</li><li>《周髀算经》中的勾三股四弦五</li><li>术文在前，证明多在后来的注里</li></ul>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>竖直的表杆和地面上的影子互相垂直。从杆顶到影端的线段便构成直角三角形的斜边。三、四、五是其中一组可以用整数表示的边长。</p><p>《九章算术》将这一关系写成一般的计算步骤。已知两条直角边，分别平方、相加、开平方，就可以求出斜边。由一个具体图形出发，同一方法可以用于量高、测深和求远。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">将四个全等的直角三角形拼成方框，计算中央正方形的面积。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" data-field-src="videoUrl" aria-label="《勾股弦图》　现代演示 · 24 秒"><source src="assets/video/gougu.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《勾股弦图》　现代演示 · 24 秒</figcaption></figure></section>
+                <ul class="point-list" data-field-list="points"><li>立表测影</li><li>勾股关系</li><li>《九章算术》的分类体系</li></ul>
             </div>
         </div>
     </article>

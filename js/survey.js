@@ -52,7 +52,7 @@
 
     SuanjingAPI.ready.then(function () {
         if (!SuanjingAPI.state.online) {
-            SuanjingUI.offlineNotice(notice, "调查需要连接本馆服务器。离线时不能提交，也不会显示一份假装的统计。");
+            SuanjingUI.offlineNotice(notice, "当前处于离线模式，暂时无法提交调查。");
             return;
         }
         if (!SuanjingAPI.state.user) {

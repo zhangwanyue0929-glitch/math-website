@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/scroll.css">
 </head>
 <body>
 <header class="navbar"><a class="logo" href="index.html">算经千年</a><button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button><nav aria-label="主导航"><a href="index.html">首页</a><a class="active" href="history.html">发展史</a><a href="mathematicians.html">数学家</a><a href="classics.html">数学经典</a><a href="abacus.html">算盘互动</a><a href="puzzle.html">益智体验</a><a class="nav-minor" href="board.html">留言</a><a class="nav-minor" href="survey.html">调查</a><a class="nav-minor" href="login.html" data-nav-account>登录</a></nav></header>
@@ -18,16 +19,16 @@
         <header class="sheet-head">
             <p class="eyebrow" data-field="subtitle">刘徽注经</p>
             <h1 data-field="title">魏晋</h1>
-            <p class="summary" data-field="summary">刘徽为《九章算术》作注，既解释算法为什么成立，也提出割圆术。数学开始从“按术去算”走向可以复核的论证。注和汉代正文不是同一层文字。</p>
+            <p class="summary" data-field="summary">魏晋时期，刘徽为《九章算术》作注，把算法背后的几何关系写进了注释。圆田的面积、立体的体积和远处的山高，都可以借助图形来分析。</p>
             <div class="sheet-actions"><button class="btn" id="favBtn" type="button">收藏此页</button><a class="btn btn-ghost" data-field-href="demoHref" href="person-liuhui.html">打开相关页面</a></div>
         </header>
         <div class="sheet-grid">
-            <div class="sheet-side"><div class="diagram-wrap"><p>辅助演示图</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
+            <div class="sheet-side"><div class="diagram-wrap"><p>数学图解</p><svg class="math-svg" viewBox="0 0 320 320" role="img" aria-label="圆内接正六边形"><circle cx="160" cy="160" r="120" fill="none" stroke="#c6a15b" stroke-width="2"/><polygon points="160,40 264,100 264,220 160,280 56,220 56,100" fill="rgba(139,58,50,0.1)" stroke="#8b3a32" stroke-width="2"/></svg></div></div>
             <div class="sheet-body">
-                <section class="block block-source"><h2>史料原文</h2><p class="source-note" data-field="sourceNote">刘徽《九章算术注》圆田术注。魏景元四年（263 年）作注，是本馆采用的可核对年代。</p><blockquote data-field="sourceText">割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。</blockquote></section>
-                <section class="block block-modern"><h2>现代释义</h2><div data-field="modernText" data-multiline="1"><p>【历史背景】魏晋的读者面对的《九章》已经是一套成熟的术文。刘徽的工作不是再编一本题目集，而是说明这些步骤为何成立。把注和正文抄在一起之后，后人容易看成同一时代的话，所以本馆反复把两层文字拆开。</p><p>【主要成就】出入相补说明平面和立体可以拼合；割圆说明曲线可以用直线段逼近。他从正六边形出发，边数加倍，给出 157/50，并声明还可以更细。重差术写在后来单行的《海岛算经》里，用两根表测量不能到达的海岛。</p><p>【原文与释义】“所失弥少”的“失”是多边形和圆之间还没有被算进去的那一点面积。说到“不可割”，是把过程说到极处，不是说他手边真的有一条无限细的边。今天用极限语言复述，必须标明这是现代释义。</p><p>【影响与意义】这一阶段的关键不是多了一位名人，而是算法开始附带理由。读者可以回头检查，而不必只记住口诀。南北朝的祖冲之正是沿着可以继续往下算的路，把界限推得更紧。</p></div></section>
-                <section class="block block-demo"><h2>辅助演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。片中采用现代公式计算，不能据此复原《缀术》。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　算经千年馆制 · 现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　算经千年馆制 · 现代演示 · 24 秒</figcaption></figure></section>
-                <ul class="point-list" data-field-list="points"><li>刘徽注与正文不是同一时代的文字</li><li>出入相补</li><li>割圆术</li></ul>
+                <section class="block block-source"><h2>原文选读</h2><p class="source-note" data-field="sourceNote">刘徽《九章算术注》圆田术注节选</p><blockquote data-field="sourceText">割之弥细，所失弥少。割之又割，以至于不可割，则与圆合体而无所失矣。</blockquote></section>
+                <section class="block block-modern"><h2>原文释义</h2><div data-field="modernText" data-multiline="1"><p>圆田术用圆周长的一半乘半径求面积。刘徽把内接多边形分成许多小三角形，考察边数加倍时，它们的底边和高如何变化。这样一来，圆的面积便和熟悉的三角形面积联系起来。</p><p>在测量问题中，他又用两次观测之间的差值推求远处目标的高度。相关算题后来单独流传，题为《海岛算经》。</p></div></section>
+                <section class="block block-demo"><h2>原理演示</h2><p data-field="demoNote">从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。边数越多，两者的面积差越小。</p><figure class="demo-video"><video controls playsinline preload="metadata" poster="assets/video/geyuan-poster.jpg" data-field-src="videoUrl" aria-label="《割圆术》　现代演示 · 24 秒"><source src="assets/video/geyuan.mp4" type="video/mp4"></video><figcaption data-field="videoCaption">《割圆术》　现代演示 · 24 秒</figcaption></figure></section>
+                <ul class="point-list" data-field-list="points"><li>《九章算术注》</li><li>出入相补</li><li>割圆术</li></ul>
             </div>
         </div>
     </article>

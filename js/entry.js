@@ -60,7 +60,7 @@
         if (!button) return;
         if (!online) {
             button.addEventListener("click", function () {
-                SuanjingUI.offlineNotice(status, "收藏需要连接本馆服务器。当前显示的是随网页发布的静态展陈，阅读不受影响。");
+                SuanjingUI.offlineNotice(status, "离线时无法收藏展项。");
             });
             return;
         }
@@ -101,7 +101,7 @@
             apply(data.item);
             if (status) status.textContent = "";
         }).catch(function () {
-            SuanjingUI.offlineNotice(status, "数据库里没有这条已发布展项，仍显示页面上的静态文字。");
+            SuanjingUI.offlineNotice(status, "当前显示离线版本。");
         });
         if (SuanjingAPI.state.user) {
             SuanjingAPI.request("records", { method: "POST", body: { kind: kind, slug: slug } }).catch(function () {});
