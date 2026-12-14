@@ -45,10 +45,10 @@ function readContentBody(body) {
         return "";
     }
     const missing = take("title", 40, true) || take("subtitle", 80, false)
-        || take("summary", 500, true) || take("sourceNote", 200, false)
-        || take("sourceText", 2000, true) || take("modernText", 4000, true)
-        || take("demoNote", 1000, true) || take("imageCaption", 120, false)
-        || take("videoCaption", 200, false)
+        || take("summary", 800, true) || take("sourceNote", 240, false)
+        || take("sourceText", 4000, true) || take("modernText", 8000, true)
+        || take("demoNote", 2000, true) || take("imageCaption", 200, false)
+        || take("videoCaption", 800, false)
         || take("points", 800, false);
     if (missing) return { error: "请把展项标题和三段说明填写完整。" };
     const videoUrl = safeMediaUrl(body.videoUrl);

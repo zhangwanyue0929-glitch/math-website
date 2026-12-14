@@ -47,6 +47,13 @@
         }
     };
 
+    if (window.SUANJING_ESSAYS) {
+        Object.keys(people).forEach(function (key) {
+            var extra = window.SUANJING_ESSAYS["MATHEMATICIAN:" + key];
+            if (extra && extra.videoCaption) people[key].videoCaption = extra.videoCaption;
+        });
+    }
+
     var buttons = document.querySelectorAll(".person-btn");
     var nameEl = document.getElementById("person-name");
     var textEl = document.getElementById("person-text");

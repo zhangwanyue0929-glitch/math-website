@@ -22,7 +22,7 @@ function createApp() {
             directives: {
                 defaultSrc: ["'self'"],
                 scriptSrc: ["'self'"],
-                // 算盘拨珠、华容道拖动都要改元素的位置样式。
+                // 算盘拨珠、益智体验拖动都要改元素的位置样式。
                 // 脚本仍只允许本站文件，不能靠内联脚本插入代码。
                 styleSrc: ["'self'", "'unsafe-inline'"],
                 imgSrc: ["'self'", "data:"],

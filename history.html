@@ -22,7 +22,7 @@
         <a href="mathematicians.html">数学家</a>
         <a href="classics.html">数学经典</a>
         <a href="abacus.html">算盘互动</a>
-        <a href="puzzle.html">华容道</a>
+        <a href="puzzle.html">益智体验</a>
         <a class="nav-minor" href="board.html">留言</a>
         <a class="nav-minor" href="survey.html">调查</a>
         <a class="nav-minor" href="login.html" data-nav-account>登录</a>
@@ -34,6 +34,13 @@
         <h1>中国数学发展史</h1>
         <p>穿越千年文明，探索东方数学智慧</p>
     </header>
+    <section class="guide">
+        <h2>为什么分成五段</h2>
+        <p>中国数学的材料不是均匀的。夏商周留下的主要是数字和后来追记的算筹习惯，算经还没有成书。汉代才把大量题目收成《九章算术》，并用《周髀算经》把勾股放进天文测量。魏晋刘徽给旧术写注，南北朝祖冲之、祖暅在圆周率和体积上各自推进。宋元四位数学家的书体例不同，必须分开读。</p>
+        <h2>阅读时要守住的边界</h2>
+        <p>正文、注文和史书转述不是同一层。刘徽的“割之弥细”是注，《九章》的勾股术是更早的正文。祖冲之的盈朒二限写在《隋书》，不是已佚的《缀术》原文。祖暅的“幂势既同，则积不容异”见于李淳风注所引。算盘进入日用，比这些算经晚，不要把明代算盘画进汉代。点击时间节点，可以先看摘要，再进二级页面核对原文、释义和短片来源。</p>
+        <p>每一段的二级页面都按同一套栏目排：史料原文写出处，现代释义里才出现公式和中外对照，辅助演示说明图和短片能看什么、不能冒充什么。短片都来自明确许可的现代资料，片名和链接写在画面下。若年代或数字有第二种说法，正文会写“一说”，不必在参观时强行统一。</p>
+    </section>
 
     <div class="timeline-wrap">
         <div class="timeline" role="group" aria-label="数学发展时间轴">
@@ -55,12 +62,10 @@
         <a class="history-more" href="era-xia.html">阅读本期详情</a>
         <div id="historyVideo">
             <figure class="demo-video">
-                <video controls playsinline preload="metadata" poster="assets/video/rods-poster.jpg" aria-label="本馆制作的演示：算筹">
-                    <source src="assets/video/rods.webm" type="video/webm">
+                <video controls playsinline preload="metadata" poster="assets/video/rods-poster.jpg" aria-label="算筹短片：开放授权的算筹动画">
                     <source src="assets/video/rods.mp4" type="video/mp4">
-                    <track kind="captions" srclang="zh-CN" label="中文" src="assets/video/rods.vtt">
                 </video>
-                <figcaption>本馆制作的演示。个位用纵式、十位用横式，画面上是二十三。这不是出土算筹的照片。</figcaption>
+                <figcaption>片名对应 Wikimedia Commons 文件 Division with remainder（筹算除法，有余数），作者 Gisling，许可 CC BY 3.0。链接见 assets/video/SOURCES.md。画面是纵横算筹，不是出土照片。本馆把它放在夏商周，是为了看记数原则，不是说这套除法已经出现在夏代。 原始链接：https://commons.wikimedia.org/wiki/File:Division_with_remainder.GIF （Gisling，CC BY 3.0）。</figcaption>
             </figure>
         </div>
     </section>
@@ -68,6 +73,7 @@
 
 <script src="js/api.js"></script>
 <script src="js/nav.js"></script>
+<script src="js/exhibit-essays.js"></script>
 <script src="js/demo-videos.js"></script>
 <script src="js/history.js"></script>
 </body>

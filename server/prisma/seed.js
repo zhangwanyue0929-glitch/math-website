@@ -1,7 +1,8 @@
 /**
  * 把 js/content-data.js 里的展项和问卷写进数据库，并保证有一名管理员。
- * 已经存在的展项不会被覆盖，这样后台改过的文字还在。
- * 管理员也只在用户名还不存在时创建。
+ * 展项按类别和编号更新文字、图片和视频地址。
+ * 不改 published，也不动用户、留言、收藏和日志。
+ * 管理员只在用户名还不存在时创建。
  */
 require("../src/load-env");
 const { PrismaClient } = require("@prisma/client");
@@ -37,49 +38,51 @@ async function main() {
         console.log("管理员已存在，不重置密码：" + username);
     }
 
+    function contentFields(item) {
+        return {
+            title: item.title,
+            subtitle: item.subtitle,
+            summary: item.summary,
+            sourceNote: item.sourceNote,
+            sourceText: item.sourceText,
+            modernText: item.modernText,
+            demoNote: item.demoNote,
+            imageUrl: item.imageUrl,
+            imageCaption: item.imageCaption,
+            videoUrl: item.videoUrl || "",
+            videoCaption: item.videoCaption || "",
+            demoHref: item.demoHref,
+            pageUrl: item.pageUrl,
+            points: item.points,
+            sortOrder: item.sortOrder
+        };
+    }
+
     let created = 0;
+    let updated = 0;
     for (let i = 0; i < content.items.length; i += 1) {
         const item = content.items[i];
         const found = await prisma.contentItem.findUnique({
             where: { kind_slug: { kind: item.kind, slug: item.slug } }
         });
         if (found) {
-            if (!found.videoUrl && item.videoUrl) {
-                await prisma.contentItem.update({
-                    where: { id: found.id },
-                    data: {
-                        videoUrl: item.videoUrl,
-                        videoCaption: item.videoCaption || ""
-                    }
-                });
-            }
+            await prisma.contentItem.update({
+                where: { id: found.id },
+                data: contentFields(item)
+            });
+            updated += 1;
             continue;
         }
         await prisma.contentItem.create({
-            data: {
+            data: Object.assign({
                 kind: item.kind,
                 slug: item.slug,
-                title: item.title,
-                subtitle: item.subtitle,
-                summary: item.summary,
-                sourceNote: item.sourceNote,
-                sourceText: item.sourceText,
-                modernText: item.modernText,
-                demoNote: item.demoNote,
-                imageUrl: item.imageUrl,
-                imageCaption: item.imageCaption,
-                videoUrl: item.videoUrl || "",
-                videoCaption: item.videoCaption || "",
-                demoHref: item.demoHref,
-                pageUrl: item.pageUrl,
-                points: item.points,
-                sortOrder: item.sortOrder,
                 published: true
-            }
+            }, contentFields(item))
         });
         created += 1;
     }
-    console.log("新增展项 " + created + " 条。");
+    console.log("新增展项 " + created + " 条，更新展项 " + updated + " 条。");
 
     const questionCount = await prisma.surveyQuestion.count();
     if (questionCount === 0) {

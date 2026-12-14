@@ -37,6 +37,13 @@
         }
     };
 
+    if (window.SUANJING_ESSAYS) {
+        Object.keys(eras).forEach(function (key) {
+            var extra = window.SUANJING_ESSAYS["ERA:" + key];
+            if (extra && extra.videoCaption) eras[key].videoCaption = extra.videoCaption;
+        });
+    }
+
     var detail = document.getElementById("historyDetail");
     var cards = document.querySelectorAll(".history-card");
 

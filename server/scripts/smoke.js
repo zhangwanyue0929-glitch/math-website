@@ -236,7 +236,7 @@ async function main() {
     const progress = await api("/api/records/progress");
     if (progress.visited < 1 || progress.total < 15) throw new Error("参观进度不正确");
     const puzzle = await api("/api/me/puzzle", { method: "POST", csrf: csrf, body: { moves: 40 } });
-    if (puzzle.best !== 40) throw new Error("华容道步数没有保存");
+    if (puzzle.best !== 40) throw new Error("益智体验步数没有保存");
     const worse = await api("/api/me/puzzle", { method: "POST", csrf: csrf, body: { moves: 80 } });
     if (worse.best !== 40 || worse.improved) throw new Error("更差的步数覆盖了记录");
 

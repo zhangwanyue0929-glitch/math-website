@@ -91,6 +91,13 @@
         }
     };
 
+    if (window.SUANJING_ESSAYS) {
+        ["gougu", "yanghui", "circle"].forEach(function (key) {
+            var extra = window.SUANJING_ESSAYS["EXHIBIT:" + key];
+            if (extra && extra.videoCaption) classics[key].videoCaption = extra.videoCaption;
+        });
+    }
+
     var buttons = document.querySelectorAll(".classic-btn");
 
     buttons.forEach(function (btn) {
