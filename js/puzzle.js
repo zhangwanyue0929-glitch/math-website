@@ -300,7 +300,12 @@
         el.addEventListener("pointerdown", onPointerDown, { passive: false });
         el.addEventListener("pointermove", onPointerMove, { passive: false });
         el.addEventListener("pointerup", onPointerUp);
-        el.addEventListener("pointercancel", onPointerUp);
+        el.addEventListener("pointercancel", function (event) {
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            el.classList.remove("dragging");
+            drag = null;
+            renderPieces();
+        });
         el.addEventListener("keydown", onKeyDown);
         el.addEventListener("contextmenu", function (event) { event.preventDefault(); });
         return el;

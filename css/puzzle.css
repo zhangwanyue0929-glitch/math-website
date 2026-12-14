@@ -1,62 +1,10 @@
-.puzzle-page::before,
-.puzzle-page::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    background-repeat: no-repeat;
-    background-size: contain;
-    opacity: 0.22;
-}
-
-.puzzle-page::before {
-    right: 3vw;
-    top: calc(var(--nav-h) + 8px);
-    width: min(320px, 40vw);
-    height: 140px;
-    background-image: url("../assets/images/decorate/clouds/cloud-2.png");
-}
-
-.puzzle-page::after {
-    left: 2vw;
-    bottom: 10px;
-    width: min(380px, 64vw);
-    height: 180px;
-    background-image: url("../assets/images/decorate/clouds/cloud-7.png");
-}
-
-.puzzle-copy,
 .puzzle-layout {
-    position: relative;
-    z-index: 1;
-}
-
-.puzzle-copy {
-    max-width: 980px;
-    margin: 0 auto 22px;
-}
-
-.puzzle-copy h1 {
-    color: var(--red);
-    font-size: clamp(36px, 5.4vw, 64px);
-    line-height: 1.1;
-    letter-spacing: 0.06em;
-}
-
-.puzzle-copy p:last-child {
-    max-width: 760px;
-    margin-top: 12px;
-    font-size: clamp(16px, 2vw, 20px);
-    line-height: 1.75;
-}
-
-.puzzle-layout {
-    max-width: 980px;
+    width: min(900px,var(--wide));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(280px, 460px) minmax(220px, 1fr);
-    gap: 22px;
-    align-items: start;
+    grid-template-columns: minmax(280px, 390px) minmax(220px, 1fr);
+    gap: 9%;
+    align-items: center;
 }
 
 .board-shell {
@@ -193,9 +141,9 @@
 
 .puzzle-panel {
     padding: 22px 20px;
-    border: 2px solid var(--line);
-    border-radius: 16px;
-    background: rgba(247, 236, 208, 0.94);
+    border: 0; border-top: 1px solid var(--gold);
+    border-radius: 0;
+    background: var(--card);
     box-shadow: var(--shadow);
 }
 
@@ -220,7 +168,7 @@
 .puzzle-panel button {
     width: 100%;
     border: 0;
-    border-radius: 10px;
+    border-radius: 2px;
     padding: 12px 16px;
     background: var(--red);
     color: #fff;
@@ -232,12 +180,15 @@
 }
 
 @media (max-width: 860px) {
+    .puzzle-layout{gap:20px}
     .puzzle-page::before,
     .puzzle-page::after {
         display: none;
     }
 
     .puzzle-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0,1fr);
     }
 }
+
+.piece{border-radius:3px}.board-shell{border-radius:5px;background:#694333}.counter strong{font-family:var(--song)}

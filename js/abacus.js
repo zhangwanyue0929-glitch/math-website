@@ -63,8 +63,13 @@
 
         button.addEventListener("pointerdown", onPointerDown);
         button.addEventListener("pointerup", onPointerUp);
-        button.addEventListener("pointercancel", onPointerUp);
+        button.addEventListener("pointercancel", function () { drag = null; });
         button.addEventListener("contextmenu", function (event) { event.preventDefault(); });
+        button.addEventListener("click", function (event) {
+            if (event.detail === 0) {
+                toggleBead(rodIndex, type, index);
+            }
+        });
         return button;
     }
 
@@ -163,4 +168,6 @@
     });
 
     createAbacus();
+    var scroll = document.querySelector(".abacus-scroll");
+    scroll.scrollLeft = scroll.scrollWidth;
 })();

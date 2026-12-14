@@ -15,7 +15,7 @@
             bookHref: "classic-jiuzhang.html",
             bookLabel: "阅读《九章算术》",
             video: "assets/video/gougu.mp4",
-            videoCaption: "本馆制作的演示。勾变化时，弦长按勾股关系跟着变。图形是本馆画的，不是《周髀算经》或《九章算术》的书影。",
+            videoCaption: "《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒",
             points: [
                 "把图形和数值连在一起，是古代测量术的基本工具。",
                 "可以估算不能直接到达的距离，例如隔河测宽。",
@@ -30,7 +30,7 @@
                 + '    <text id="labelGu" fill="#8b3a32" font-size="16">股</text>'
                 + '    <text id="labelXian" fill="#8b3a32" font-size="16">弦</text>'
                 + '  </svg>'
-                + '  <p class="diagram-caption">交互滑块 / 公式结果</p>'
+                + '  <p class="diagram-caption">拖动滑块，观察弦长的变化</p>'
                 + '  <label>勾 a <span id="aValue">3</span><input type="range" id="aRange" min="1" max="12" value="3"></label>'
                 + '  <label>股 b <span id="bValue">4</span><input type="range" id="bRange" min="1" max="12" value="4"></label>'
                 + '  <div class="formula-card" id="result"></div>'
@@ -46,7 +46,7 @@
             bookHref: "person-yanghui.html",
             bookLabel: "阅读杨辉专题",
             video: "assets/video/yanghui.mp4",
-            videoCaption: "本馆制作的演示。每一数由肩上左右两数相加得到。杨辉写明此术贾宪已用。本片不是宋版书影，也不把这张表说成杨辉的发明。",
+            videoCaption: "《杨辉三角》　算经千年馆制 · 现代演示 · 24 秒",
             points: [
                 "每一行的和都是 2 的幂。",
                 "斜着读，可以看到自然数、三角数等数列。",
@@ -70,7 +70,7 @@
             bookHref: "person-liuhui.html",
             bookLabel: "阅读刘徽专题",
             video: "assets/video/geyuan.mp4",
-            videoCaption: "本馆制作的演示。圆内接正多边形从 6 边逐次加倍到 96 边。旁边的圆周率用现代公式估算，只为看出误差变小。这不是刘徽的算筹原图，也不是已经失传的《缀术》。",
+            videoCaption: "《割圆术》　算经千年馆制 · 现代演示 · 24 秒",
             points: [
                 "用算得出的直线段去逼近曲线。",
                 "边数加倍以后，误差明显变小。",
@@ -157,7 +157,12 @@
         if (host && window.SuanjingVideo && item.video) {
             SuanjingVideo.mount(host, item.video, item.videoCaption);
         }
-        if (window.history && history.replaceState) history.replaceState(null, "", "#" + key);
+        buttons.forEach(function (button) {
+            button.setAttribute("aria-pressed", String(button.dataset.classic === key));
+        });
+        if (window.history && history.replaceState && location.protocol !== "file:") {
+            history.replaceState(null, "", "#" + key);
+        }
     }
 
     function initGougu() {
@@ -173,7 +178,7 @@
             var cText = Math.abs(c - Math.round(c)) < 1e-6 ? String(Math.round(c)) : c.toFixed(2);
             document.getElementById("aValue").textContent = String(a);
             document.getElementById("bValue").textContent = String(b);
-            document.getElementById("result").textContent = a + "² + " + b + "² = " + cText + "²，弦长约 " + cText;
+            document.getElementById("result").textContent = a + "² + " + b + "² = " + (a*a + b*b) + "，弦长 " + (Number.isInteger(c) ? "= " : "≈ ") + cText;
 
             /* 直角在左下。按勾、股的比例放大，让图形铺满示意区。 */
             var scale = Math.min(210 / b, 132 / a);
@@ -209,6 +214,7 @@
             var caption = document.createElement("caption");
             caption.textContent = "开方作法本源";
             table.appendChild(caption);
+            table.style.minWidth = (rows * (rows > 9 ? 36 : 28)) + "px";
             var prev = [];
             var i;
             var j;
@@ -221,6 +227,7 @@
                     var value = (j === 0 || j === i) ? 1 : prev[j - 1] + prev[j];
                     current.push(value);
                     var cell = document.createElement("td");
+                    cell.colSpan = 2;
                     cell.textContent = String(value);
                     tr.appendChild(cell);
                 }
@@ -277,7 +284,7 @@
 
     var start = "gougu";
     var hash = (location.hash || "").replace(/^#/, "");
-    if (classics[hash]) start = hash;
+    if (Object.hasOwn(classics, hash)) start = hash;
     buttons.forEach(function (button) {
         button.classList.toggle("active", button.dataset.classic === start);
     });

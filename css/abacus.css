@@ -1,62 +1,10 @@
-.abacus-page::before,
-.abacus-page::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    pointer-events: none;
-    background-repeat: no-repeat;
-    background-size: contain;
-    opacity: 0.22;
-}
-
-.abacus-page::before {
-    right: 4vw;
-    top: calc(var(--nav-h) + 12px);
-    width: min(280px, 40vw);
-    height: 130px;
-    background-image: url("../assets/images/decorate/clouds/cloud-3.png");
-}
-
-.abacus-page::after {
-    left: 2vw;
-    bottom: 16px;
-    width: min(340px, 60vw);
-    height: 160px;
-    background-image: url("../assets/images/decorate/clouds/cloud-4.png");
-}
-
-.abacus-intro,
 .abacus-workbench {
-    position: relative;
-    z-index: 1;
-}
-
-.abacus-intro {
-    max-width: 980px;
-    margin: 0 auto 22px;
-}
-
-.abacus-intro h1 {
-    color: var(--red);
-    font-size: clamp(36px, 5.4vw, 64px);
-    line-height: 1.1;
-    letter-spacing: 0.06em;
-}
-
-.abacus-intro p:last-child {
-    max-width: 760px;
-    margin-top: 12px;
-    font-size: clamp(16px, 2vw, 20px);
-    line-height: 1.75;
-}
-
-.abacus-workbench {
-    max-width: 1100px;
+    width:var(--wide);
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
     gap: 18px;
-    align-items: start;
+    align-items: center;
 }
 
 .abacus-hint {
@@ -64,10 +12,10 @@
     display: flex;
     gap: 16px;
     align-items: center;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(247, 236, 208, 0.92);
+    padding:0;
+    border:0;
+    border-radius: 0;
+    background: transparent;
     font-size: 16px;
     line-height: 1.6;
 }
@@ -139,9 +87,9 @@
 
 .abacus-panel {
     padding: 20px 18px;
-    border: 2px solid var(--line);
-    border-radius: 16px;
-    background: rgba(247, 236, 208, 0.94);
+    border: 0; border-top: 1px solid var(--gold);
+    border-radius: 0;
+    background: var(--card);
     box-shadow: var(--shadow);
 }
 
@@ -169,7 +117,7 @@
 .abacus-panel button {
     width: 100%;
     border: 0;
-    border-radius: 10px;
+    border-radius: 2px;
     padding: 12px 16px;
     background: var(--red);
     color: #fff;
@@ -180,19 +128,24 @@
     background: var(--red-deep);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1090px) {
     .abacus-page::before,
     .abacus-page::after {
         display: none;
     }
 
     .abacus-workbench {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0,1fr);
     }
 
     .abacus-hint {
+        font-size:14px;
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
     }
 }
+
+.abacus-scroll{min-width:0;width:100%;scrollbar-color:var(--gold) var(--card)}
+.bead{transition:top .16s ease-out}
+.abacus-panel output{font-family:var(--song)}

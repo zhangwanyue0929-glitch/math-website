@@ -92,14 +92,14 @@
     SuanjingAPI.ready.then(function () {
         bindFavourite(SuanjingAPI.state.online);
         if (!SuanjingAPI.state.online) {
-            SuanjingUI.offlineNotice(status, "服务器未连接。本页展示随网站发布的静态展陈，阅读不受影响。");
+            if (status) status.textContent = "";
             return;
         }
         var kind = article.getAttribute("data-kind");
         var slug = article.getAttribute("data-slug");
         SuanjingAPI.request("content/" + kind + "/" + slug).then(function (data) {
             apply(data.item);
-            SuanjingUI.offlineNotice(status, "已连接服务器，展签以数据库中的文字为准。");
+            if (status) status.textContent = "";
         }).catch(function () {
             SuanjingUI.offlineNotice(status, "数据库里没有这条已发布展项，仍显示页面上的静态文字。");
         });

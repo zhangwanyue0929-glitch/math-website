@@ -20,6 +20,8 @@
             video.appendChild(mp4El);
         }
         if (mp4El.getAttribute("src") !== mp4) {
+            var oldLink = video.parentNode && video.parentNode.querySelector(".film-link");
+            if (oldLink) oldLink.remove();
             mp4El.setAttribute("src", mp4);
             video.setAttribute("poster", posterOf(mp4));
             video.load();
@@ -30,6 +32,7 @@
             var cap = figure.querySelector("figcaption");
             if (cap) cap.textContent = caption;
         }
+        directLink(video);
     }
 
     function mount(container, mp4, caption) {
@@ -56,7 +59,28 @@
         figure.appendChild(video);
         figure.appendChild(cap);
         container.appendChild(figure);
+        directLink(video);
     }
 
+    // 给无法在浏览器中解码的设备保留直接打开短片的入口。
+    function directLink(video) {
+        var source = video.querySelector("source");
+        var figure = video.closest(".demo-video");
+        if (!figure || !source) return;
+        var url = source.getAttribute("src");
+        if (!/^assets\/video\/[a-z0-9_-]+\.mp4$/i.test(url)) return;
+        var link = figure.querySelector(".film-link");
+        if (!link) {
+            link = document.createElement("a");
+            link.className = "film-link";
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "单独打开短片 ↗";
+            figure.appendChild(link);
+        }
+        link.href = url;
+    }
+
+    document.querySelectorAll(".demo-video video").forEach(directLink);
     global.SuanjingVideo = { fill: fill, mount: mount };
 })(window);

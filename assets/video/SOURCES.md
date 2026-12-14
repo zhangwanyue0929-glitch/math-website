@@ -1,103 +1,115 @@
-# 展项短片来源
+# 算经千年 · 演算短片
 
-这些 mp4 由本馆用 ffmpeg 剪辑、加中文片头后重新编码（1280×720，H.264 CRF 28，AAC）。它们不是古籍书影，也不是人物写真。每段画面下方的说明和本文件一致。
+本版十部影片按数学关系逐帧绘制，均为 24 秒，无音轨，含中文画面说明。MP4 / H.264，1280 × 720。采用思源系列 Noto CJK 字体。图形为现代教学示意，题设为示例，文献出处见对应展签。
 
-片头字幕使用文泉驿微米黑。没有单独的 WebVTT：素材本身没有可分离的中文字幕轨，页面不再请求 `.vtt` 或 `.webm`。
+## 算筹记数（rods.mp4）
 
-## 成片
+从右向左读算筹，观察个位、十位和百位如何交替用纵式与横式表示。
 
-| 文件 | 时长 | 大小 | 用在 | 画面实际是什么 |
-| --- | --- | --- | --- | --- |
-| geyuan.mp4 | 83 秒 | 877 KB | 刘徽、祖冲之、魏晋、南北朝、割圆术 | 正多边形从 6 边加到 96 边，再接圆切成扇形拼成近似矩形 |
-| gougu.mp4 | 97 秒 | 498 KB | 汉代、《周髀算经》、《九章算术》、勾股互动 | 电子表格里画出直角三角形和三边上的正方形 |
-| yanghui.mp4 | 70 秒 | 2.1 MB | 杨辉、杨辉三角互动 | 三次二项式讲解，再接谢尔宾斯基三角形剖分 |
-| rods.mp4 | 74 秒 | 173 KB | 夏商周（算筹） | 纵横算筹做带余除法 |
-| haidao.mp4 | 63 秒 | 935 KB | 《海岛算经》 | 圆切成扇形再拼合，只说明“以形释数”，不是重差步数复原 |
-| dayan.mp4 | 71 秒 | 765 KB | 秦九韶、《数书九章》 | 算盘归除与盘珠加法，只说明反复相除，不是一道大衍全题 |
-| tianyuan.mp4 | 101 秒 | 2.1 MB | 李冶 | 圆面积拼合，再接勾股树，对照圆城与勾股，不是金元刻本 |
-| siyuan.mp4 | 73 秒 | 1.7 MB | 朱世杰、宋元、《四元玉鉴》 | 勾股树一节节长出，不是四元筹式 |
-| suanpan.mp4 | 89 秒 | 2.2 MB | 算盘互动 | 盘珠加法、传统除法，中间有实物算盘 |
-| huarong.mp4 | 87 秒 | 7.6 MB | 益智体验 | Minetest 里的三维滑块演示，不是明清玩具纪录片 |
+- 先摆三根竖筹，个位就是三。
+- 左边添两根横筹，表示两个十。
+- 纵横交替，十位和个位便能分清。
+- 再添一根竖筹，二十三变成二十四。
+- 百位添一根竖筹，读作一百二十四。
+- 从右向左，每移一位，计数单位扩大十倍。
 
-十段合计约 19 MB。
+## 勾股弦图（gougu.mp4）
 
-## 素材
+四个相同的直角三角形，能拼出多大的正方形？试着先算出中间留下的面积。
 
-1. **正多边形从 6 边加到 96 边**  
-   文件：`Archimedes' polygon doubling from 6 to 96 sides, animation.webm`  
-   作者：Sebastian Hirnschall（planex2d.org）  
-   许可：CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Archimedes%27_polygon_doubling_from_6_to_96_sides,_animation.webm  
-   用于：geyuan.mp4
+- 直角边长三和四，斜边长记作 c。
+- 将同样的三角形转过直角，拼到另一边。
+- 再添一块，外框的边长都是三加四。
+- 四块围出一个正方形，每边都是弦。
+- 大正方形减去四个三角形，留下二十五。
+- 弦上的正方形面积为二十五，弦长为五。
 
-2. **圆切成扇形再拼成近似矩形**  
-   文件：`Circle cut into sectors and rearranged into a near-rectangle, animation.webm`  
-   作者：Sebastian Hirnschall（planex2d.org）  
-   许可：CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Circle_cut_into_sectors_and_rearranged_into_a_near-rectangle,_animation.webm  
-   用于：geyuan.mp4、haidao.mp4、tianyuan.mp4
+## 割圆术（geyuan.mp4）
 
-3. **勾股定理的电子表格作图**  
-   文件：`COSTRUZIONE TEOREMA DI PITAGORA CON FOGLIO DI CALCOLO VP8.webm`  
-   作者：Silviamike  
-   许可：CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:COSTRUZIONE_TEOREMA_DI_PITAGORA_CON_FOGLIO_DI_CALCOLO_VP8.webm  
-   用于：gougu.mp4
+从正六边形开始逐次加倍，比较内接多边形与单位圆的面积。片中采用现代公式计算，不能据此复原《缀术》。
 
-4. **勾股树**  
-   文件：`Animated self-resembling Pythagoras tree (fractal).webm`  
-   作者：DancingPhilosopher  
-   许可：CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Animated_self-resembling_Pythagoras_tree_(fractal).webm  
-   用于：siyuan.mp4、tianyuan.mp4
+- 在半径为一的圆内，先作正六边形。
+- 将圆弧平分，每段弧再添一个顶点。
+- 边数加倍，遗漏的面积随之减小。
+- 继续细分，观察圆与直边之间的空隙。
+- 九十六边形的面积已接近圆面积。
+- 用现代公式比较，内接多边形面积趋近 π。
 
-5. **三次二项式**  
-   文件：`Binomial theorem (n=3).ogv`  
-   作者：阿列克谢·萨瓦捷耶夫（Alexey Savvateev）  
-   许可：CC BY 3.0  
-   https://commons.wikimedia.org/wiki/File:Binomial_theorem_(n%3D3).ogv  
-   用于：yanghui.mp4（片头黑场已裁掉）
+## 杨辉三角（yanghui.mp4）
 
-6. **谢尔宾斯基三角形与地毯**  
-   文件：`Sierpiński triangle and carpet cut step by step, animation.webm`  
-   作者：Sebastian Hirnschall（planex2d.org）  
-   许可：CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Sierpi%C5%84ski_triangle_and_carpet_cut_step_by_step,_animation.webm  
-   用于：yanghui.mp4
+沿斜线找到上一行的两个数，看看第六行中的两个十是怎样得到的。
 
-7. **盘珠加法**  
-   文件：`Panzhu Suanfa addition.gif`  
-   作者：Jccsvq  
-   许可：CC0  
-   https://commons.wikimedia.org/wiki/File:Panzhu_Suanfa_addition.gif  
-   用于：suanpan.mp4、dayan.mp4
+- 顶端写一，每行的两端也写一。
+- 中间的二来自上一行的一加一。
+- 沿两条斜线向上找，二加一得到三。
+- 下一行中间的数是三加三，得六。
+- 找到上一行相邻的四和六，合起来是十。
+- 左右对称的两处，算出的结果相同。
 
-8. **算盘传统除法（归除）**  
-   文件：`Animation of traditional division (帰除法) on a 5+2 abacus.gif`  
-   作者：Jccsvq  
-   许可：CC0  
-   https://commons.wikimedia.org/wiki/File:Animation_of_traditional_division_(%E5%B8%B0%E9%99%A4%E6%B3%95)_on_a_5%2B2_abacus.gif  
-   用于：suanpan.mp4、dayan.mp4
+## 海岛测高（haidao.mp4）
 
-9. **算筹带余除法**  
-   文件：`Division with remainder.GIF`  
-   作者：Gisling  
-   许可：CC BY 3.0  
-   https://commons.wikimedia.org/wiki/File:Division_with_remainder.GIF  
-   用于：rods.mp4
+以两根等高的测杆为例，观察两次观测的退步差。为便于演示，片中另设数值，纵横比例不同。
 
-10. **算盘实物**  
-    文件：`Soroban Friendship Event 2025 (957347).webm`  
-    拍摄：美国海军三等兵 Orion Shotton（DoDEA / DVIDS）  
-    许可：公有领域  
-    https://commons.wikimedia.org/wiki/File:Soroban_Friendship_Event_2025_(957347).webm  
-    用于：suanpan.mp4（只取桌上算盘的镜头，不用会场走动的段落）
+- 在一条直线上立两根等高的测杆。
+- 从前杆退后三步，视线经过杆顶和山顶。
+- 从后杆退后五步，同样望见山顶。
+- 两次退步相差二，杆间距为十步。
+- 由相似三角形，山顶比杆顶高十步。
+- 加上两步杆高，岛高为十二步。
 
-11. **滑块益智演示**  
-    文件：`Klots - Proof-of-Concept Sliding Block Puzzle Game for Minetest.webm`  
-    作者：Aaron Suen 等（Minetest 模组 Klots；游戏本体为 Perttu Ahola 与 Minetest 团队）  
-    许可：CC BY 3.0  
-    https://commons.wikimedia.org/wiki/File:Klots_-_Proof-of-Concept_Sliding_Block_Puzzle_Game_for_Minetest.webm  
-    用于：huarong.mp4。画面是三维方块，不是平面华容道棋盘。本馆可玩的棋盘在益智体验页上。
+## 大衍求一（dayan.mp4）
 
-剪辑时抽帧核对过上述对应关系。未使用需要登录才能下载的平台影片，也未把未授权的纪录片放进仓库。
+用每五个一组的点阵，找出七的哪一个倍数除以五余一。此处用枚举解释求一的目标，完整算法见术文。
+
+- 把七个点排成一组，每五个圈成一行。
+- 七除以五，余二。
+- 换成两个七，十四除以五，余四。
+- 三个七共有二十一个点。
+- 圈出四个五，恰好余下一个点。
+- 三就是所求的乘数。这里用枚举说明目标。
+
+## 天元术（tianyuan.mp4）
+
+方田的一侧拓宽两步后，面积怎样变化？片中用自拟算例和现代符号解释立天元的思路。
+
+- 一块正方形田，边长记作天元 x。
+- 正方形的面积可以写作 x²。
+- 向一侧拓宽两步，新增长条面积为 2x。
+- 若总面积为二十四平方步，便可列式。
+- 将常数移到左边，得到一元二次方程。
+- 代入四检验，四乘六正好是二十四。
+
+## 四元术（siyuan.mp4）
+
+用天、地、人、物表示四个未知数。片中的简化算例用现代方程演示消元，古代筹式另有布列方法。
+
+- 天、地、人、物，分别记作四个未知数。
+- 假设天与地之和为九。
+- 天与地之差为三，相加消去地。
+- 两倍的天是十二，于是天为六，地为三。
+- 人比地多二，因此人为五。
+- 物与人之和为七，物就是二。
+
+## 算盘入门（suanpan.mp4）
+
+先拨出六，再在十位拨入一颗下珠。试着在上方的算盘上拨出十六。
+
+- 以右侧为个位，各珠离梁，盘面为零。
+- 拨下一颗上珠，靠梁记五。
+- 再拨上一颗下珠，五加一得六。
+- 向左一档，在十位拨入一颗下珠。
+- 十位是一，个位是六，合起来是十六。
+- 将各珠拨离中梁，盘面回到零。
+
+## 华容道（huarong.mp4）
+
+从横刀立马的布局出发，跟随前五步观察两个空格怎样移动。
+
+- 底边两格空着，试着把空位移到左侧。
+- 左下角的兵向右滑一格。
+- 马超向下滑一格，腾出上方的空位。
+- 关羽左移一格，右侧出现空位。
+- 把第三列的兵向上移入空位。
+- 旁边的兵向右移一格。接下来怎样走？
+
+展厅山水横幅为 AI 辅助创作的当代装饰插图，不作史料使用。

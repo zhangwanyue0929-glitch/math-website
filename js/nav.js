@@ -21,6 +21,13 @@
         toggle.setAttribute("aria-label", "打开菜单");
     });
 
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && header.classList.contains("nav-open")) {
+            toggle.click();
+            toggle.focus();
+        }
+    });
+
     /* 登录状态由接口决定。静态页面没有服务器时，链接保持为“登录”。 */
     function paintAccount() {
         var slot = document.querySelector("[data-nav-account]");

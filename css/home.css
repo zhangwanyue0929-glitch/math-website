@@ -1,80 +1,34 @@
-.hero {
-    position: relative;
-    z-index: 1;
-    margin-top: var(--nav-h);
-    min-height: calc(100vh - var(--nav-h));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 48px 20px 72px;
-    background:
-        linear-gradient(rgba(16, 9, 6, 0.22), rgba(16, 9, 6, 0.4)),
-        url("../assets/images/backgrounds/hero.jpg") center 40% / cover no-repeat;
+.hero{position:relative;margin-top:var(--nav-h);min-height:clamp(555px,78svh,900px);display:grid;grid-template-columns:38% 62%;isolation:isolate;background:#f4eddb}
+.hero-content{position:relative;display:flex;align-items:flex-start;justify-content:center;padding:68px 0 96px 7vw;flex-direction:column}
+.hero-content:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#f5f0e4 2%,#f5f0e4bf 54%,#f5f0e432),var(--river) 40% bottom/auto 67% no-repeat}
+.hero-content:after{position:absolute;content:"";inset:22px 0 22px 24px;border:1px solid #9b815754;border-right:none;pointer-events:none}
+.study{background:url("../assets/images/backgrounds/hero.jpg") 50% 48%/cover no-repeat;box-shadow:inset 12px 0 32px #21170e3b}
+.hero h1{position:relative;font-size:6.2vw;line-height:1.32;letter-spacing:.055em;margin:19px 0 25px;white-space:nowrap}
+.hero h1:after{content:"算學";font:600 .18em var(--song);writing-mode:vertical-rl;position:absolute;top:13%;margin-left:.25em;background:var(--red);color:var(--paper);padding:.27em .1em;letter-spacing:.06em;transform:rotate(3deg)}
+.museum-name{font:600 clamp(14px,1.16vw,22px) var(--song);letter-spacing:.2em;color:#854032;display:flex;align-items:center;gap:13px}
+.museum-name:before{content:"";width:2.2vw;height:1px;background:currentColor}
+.lead-in{font:500 clamp(17px,1.42vw,26px)/2 var(--song);letter-spacing:.08em}
+.hero-btn{display:flex;gap:24px;align-items:center;background:var(--red);padding:13px 25px;color:var(--paper);font:700 18px var(--song);letter-spacing:.18em;margin-top:42px;outline:1px solid #f6dcbe8a;outline-offset:-5px}
+.hero-btn span{font:24px/1 serif;transition:transform .25s}
+.hero-btn:hover{background:var(--red-deep)}
+.hero-btn:hover span{transform:translateX(6px)}
+.home-guide{width:var(--wide);margin:0 auto;padding:clamp(44px,6vw,100px) 0;display:grid;grid-template-columns:1fr 1.65fr;gap:9vw}
+.home-guide h2{font-size:34px}
+.home-guide p{margin:22px 0 32px;color:var(--muted)}
+.home-guide nav a{display:flex;align-items:center;gap:6%;padding:16px 0;border-top:1px solid var(--line)}
+.home-guide nav a:after{content:"↗";margin-left:auto;font-size:20px}
+.home-guide nav b{font:700 21px var(--song);width:5em;flex:none;letter-spacing:.08em}
+.home-guide nav span{font-size:15px;color:var(--muted)}
+.home-guide nav a:hover{color:var(--red)}
+.colophon{text-align:center;background:var(--ink);color:var(--paper);padding:26px 6vw;font:15px var(--song);letter-spacing:.1em}
+@media(max-width:960px){
+ .hero{grid-template-columns:43% 57%;min-height:535px}.hero h1{font-size:7vw}.hero-content{padding-left:6vw}.hero-content:after{left:12px}
+ .museum-name{letter-spacing:.08em}.home-guide{gap:5vw}
 }
-
-.hero-content h1 {
-    font-size: clamp(46px, 8vw, 92px);
-    color: #e7c46b;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 1.12;
-    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-}
-
-.hero-content p {
-    margin-top: 16px;
-    font-size: clamp(16px, 2.5vw, 28px);
-    color: #fff;
-    letter-spacing: 0.14em;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
-}
-
-.hero-btn {
-    display: inline-block;
-    margin-top: 36px;
-    padding: 14px 48px;
-    background: #8b3a32;
-    color: #fff;
-    border: 0;
-    border-radius: 999px;
-    font-size: 20px;
-    letter-spacing: 0.08em;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-}
-
-.hero-btn:hover {
-    background: var(--red-deep);
-}
-
-.home-guide {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 28px 20px 48px;
-}
-
-.home-guide h2 {
-    margin: 20px 0 8px;
-    color: var(--red);
-    font-size: 22px;
-    letter-spacing: 0.06em;
-}
-
-.home-guide p {
-    margin: 0 0 12px;
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-@media (max-width: 600px) {
-    .hero-content h1,
-    .hero-content p {
-        letter-spacing: 0.06em;
-    }
-
-    .hero-btn {
-        margin-top: 28px;
-        padding: 12px 36px;
-        font-size: 18px;
-    }
+@media(max-width:730px){
+ .hero{display:flex;flex-direction:column-reverse;min-height:0}.study{height:clamp(240px,63vw,395px);background-position:center 52%}
+ .hero-content{padding:38px 9% 48px}.hero-content:after{inset:10px;border:1px solid #9b815754}
+ .hero h1{font-size:clamp(44px,13vw,66px);margin:8px 0 11px}.hero-btn{margin-top:23px;font-size:16px;padding:11px 21px}
+ .home-guide{width:86%;display:block}.home-guide nav{margin-top:32px}.home-guide nav span{font-size:13px}.home-guide nav b{font-size:17px}
+ .home-guide h2{font-size:28px}.lead-in{font-size:16px}.museum-name:before{width:22px}
 }

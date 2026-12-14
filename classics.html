@@ -30,17 +30,7 @@
 </header>
 
 <main class="classics-page page-pattern">
-    <section class="classics-hero">
-        <p class="eyebrow">以形释数，以数明理</p>
-        <h1>古代数学经典馆</h1>
-        <p>从直角三角形到组合数列，从割圆逼近到圆周率，把知识讲解和互动演示放在同一个页面里。</p>
-        <section class="guide">
-            <h2>三个互动和五部分册</h2>
-            <p>这一页把勾股、三角数表和割圆放在一起，是因为它们都能用手调：拖边长、增行数、加倍边数。勾股对照《周髀算经》的三四五和《九章算术》的勾股术。数表对照杨辉所录、贾宪已用的开方作法本源。割圆对照刘徽的注，并说明祖冲之的更密界限写在《隋书》，细节随《缀术》失传。</p>
-            <p>五部分册是《周髀算经》《九章算术》《海岛算经》《数书九章》《四元玉鉴》。分册里才展开原文和出处。本页的滑块和短片都是辅助，短片来自 Wikimedia Commons 的明确许可，不是这些书的插图。公式、正弦和小数写在释义里，不回写成汉代的句子。</p>
-            <p>切换左侧三个按钮时，右侧的原文、释义和短片一起换。勾股看三四五是否还成立，数表看肩上两数相加，割圆看边数加倍以后误差变小。这些数字是演示算出来的，引用文献时仍以分册里的句子为准。海岛的重差、大衍求一和四元布式不在这三个滑块里，请到对应分册去读术文。静态打开本页时，文字同样在页面里，不需要先连上数据库。</p>
-        </section>
-    </section>
+    <header class="classics-hero mast"><h1>数学经典</h1><p>对读算经原文，调整参数，亲自验证数与形的关系。</p></header>
 
     <section class="classic-container">
         <aside class="classic-menu" aria-label="数学经典选择">
@@ -74,13 +64,13 @@
                     <p id="classic-detail"></p>
                     <ul id="classic-points"></ul>
                     <h3>辅助演示</h3>
-                    <p class="demo-label">左侧图形由本馆用 SVG 或数表画出，用来看数量关系，不是古籍原图。下方短片来自开放授权资料，来源写在说明里。</p>
+                    <p class="demo-label">图形与短片为现代演示。</p>
                     <div id="classicVideo">
                         <figure class="demo-video">
-                            <video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" aria-label="勾股短片：开放授权的几何演示">
+                            <video controls playsinline preload="metadata" poster="assets/video/gougu-poster.jpg" aria-label="勾股弦图">
                                 <source src="assets/video/gougu.mp4" type="video/mp4">
                             </video>
-                            <figcaption>Wikimedia Commons 勾股定理几何软件演示，CC BY-SA 4.0。片中可见三边上的正方形和面积。不是《周髀算经》或《九章算术》的书影。链接见 assets/video/SOURCES.md。 原始链接：https://commons.wikimedia.org/wiki/File:COSTRUZIONE_TEOREMA_DI_PITAGORA_CON_FOGLIO_DI_CALCOLO_VP8.webm （Silviamike，CC BY-SA 4.0）。</figcaption>
+                            <figcaption>《勾股弦图》　算经千年馆制 · 现代演示 · 24 秒</figcaption>
                         </figure>
                     </div>
                     <p><a id="classic-book" href="classic-jiuzhang.html">阅读相关典籍</a></p>

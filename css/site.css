@@ -38,8 +38,8 @@ select,
     margin: 0 0 14px;
     padding: 10px 14px;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(251, 246, 232, 0.92);
+    border-radius: 2px;
+    background: var(--card);
     color: var(--muted);
     font-size: 15px;
     line-height: 1.6;
@@ -53,9 +53,9 @@ select,
 .sheet,
 .panel,
 .auth-card {
-    background: rgba(247, 236, 208, 0.94);
+    background: var(--card-2);
     border: 2px solid var(--line);
-    border-radius: 18px;
+    border-radius: 2px;
     box-shadow: var(--shadow);
 }
 
@@ -100,7 +100,7 @@ select,
 .tabs button,
 .admin-nav a {
     border: 1px solid var(--red);
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--red);
     color: #fff;
     padding: 8px 16px;
@@ -139,7 +139,7 @@ select,
     width: 100%;
     background: var(--card-2);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 2px;
 }
 
 .portrait img {
@@ -174,8 +174,8 @@ select,
 .block {
     margin-top: 8px;
     padding: 14px 14px 12px;
-    border-radius: 12px;
-    background: rgba(251, 246, 232, 0.75);
+    border-radius: 2px;
+    background: var(--card);
 }
 
 .block + .block {
@@ -260,7 +260,7 @@ select {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 2px;
     background: #fffdf8;
 }
 
@@ -311,9 +311,9 @@ textarea {
 .record-card {
     display: block;
     padding: 16px;
-    background: rgba(247, 236, 208, 0.94);
+    background: var(--card-2);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
     box-shadow: 0 8px 16px rgba(80, 48, 20, 0.06);
 }
 
@@ -337,7 +337,7 @@ legend {
     display: inline-block;
     margin-bottom: 6px;
     padding: 2px 8px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: rgba(139, 58, 50, 0.1);
     color: var(--red);
     font-size: 13px;
@@ -362,7 +362,7 @@ legend {
 .bar {
     height: 8px;
     margin-top: 4px;
-    border-radius: 99px;
+    border-radius: 2px;
     background: rgba(139, 58, 50, 0.12);
     overflow: hidden;
 }
@@ -384,9 +384,9 @@ legend {
     display: grid;
     gap: 8px;
     padding: 12px;
-    background: rgba(247, 236, 208, 0.94);
+    background: var(--card-2);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
 }
 
 .admin-nav a {
@@ -436,7 +436,7 @@ table.data th {
 .inline-actions button,
 .small-btn {
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 2px;
     background: #fffdf8;
     color: var(--ink);
     padding: 4px 8px;
@@ -459,9 +459,9 @@ table.data th {
     max-width: 980px;
     margin: 22px auto 0;
     padding: 16px;
-    background: rgba(247, 236, 208, 0.92);
+    background: var(--card-2);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 2px;
 }
 
 .exhibit-note h2 {
@@ -493,8 +493,8 @@ table.data th {
     display: block;
     padding: 12px 14px;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(247, 236, 208, 0.92);
+    border-radius: 2px;
+    background: var(--card-2);
     color: var(--red);
 }
 
@@ -572,7 +572,7 @@ table.data th {
     height: auto;
     background: #2a2118;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 2px;
 }
 
 .demo-video figcaption {
@@ -605,3 +605,38 @@ table.data th {
         font-size: 14px;
     }
 }
+
+/* 山水题签与展陈版面 */
+.mast{width:var(--wide);margin:0 auto 32px;padding:8px 0 30px;border-bottom:1px solid var(--line);position:relative;isolation:isolate}
+.mast:not(.history-title):before{content:"";position:absolute;inset:-38px 0 0 30%;background:linear-gradient(90deg,var(--paper),transparent 68%),linear-gradient(270deg,var(--paper),transparent 20%),var(--river) center 62%/cover;opacity:.64;z-index:-1}
+.mast h1{font-size:clamp(32px,3.5vw,55px);letter-spacing:.12em}
+.mast h1:after{content:"";display:inline-block;background:url(../assets/images/decorate/seal.svg) center/contain no-repeat;width:.52em;height:.52em;vertical-align:top;margin:.29em 0 0 .16em;transform:rotate(4deg)}
+.mast p{font:500 17px/1.8 var(--song);margin-top:9px;letter-spacing:.055em}
+[class].page-pattern:has(.mast),.hall.page-plain{padding-inline:0}
+.demo-video video{aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);border-radius:0}
+.demo-video figcaption{font-size:13px;letter-spacing:.05em}
+.article-page,.plain-page{max-width:1220px}
+.sheet,.panel,.auth-card,.exhibit-note{box-shadow:none;background:var(--card-2);border:1px solid var(--line);border-top:3px solid var(--ink)}
+.sheet-head{background:linear-gradient(90deg,var(--card-2) 24%,#fdfbf5dc 58%,#fdfbf530),var(--river) 70% 65%/cover;padding:22px 3%}
+.sheet-head .summary{max-width:36em;font:17px/1.9 var(--song)}
+.sheet .block,.exhibit-note .block{background:none;border:0;padding:12px 0 20px}
+.sheet .block-source,.exhibit-note .block-source{padding:18px 24px;background:var(--card);border-left:2px solid var(--gold)}
+.block h2,.panel h2,.sheet-head h1{color:var(--ink)}
+.block blockquote{font:600 18px/2 var(--song)}
+.block-modern p+p{margin-top:14px}
+.block-modern p{white-space:pre-line}
+.sheet-grid>*{min-width:0}
+body:has(.auth-wrap){background:linear-gradient(90deg,#f8f6eecd,#f8f6ee55),var(--river) 66% center/cover fixed}
+.auth-wrap{margin:4vh auto}.auth-card{box-shadow:0 14px 40px #22291523}
+.btn,.small-btn{letter-spacing:.06em}
+.btn:hover{filter:brightness(.91)}
+.exhibit-note,#exhibitComments{width:var(--wide);max-width:1000px;margin:42px auto;padding:clamp(18px,3vw,44px)}
+#exhibitComments:empty{display:none}
+@media(max-width:740px){
+ .mast{margin-bottom:24px;padding:0 1% 20px}.mast p{font-size:15px;letter-spacing:0;max-width:84%}.mast:not(.history-title):before{opacity:.35}
+ .sheet-head{background-image:linear-gradient(#fdfbf5c9,#fdfbf5e0),var(--river)}
+ .sheet-grid,.admin-shell{grid-template-columns:minmax(0,1fr)}
+ .sheet .block-source,.exhibit-note .block-source{padding:14px}
+ .sheet .block blockquote{font-size:16px}.sheet-head .summary{font-size:16px}
+}
+.film-link{display:inline-block;font-size:14px;color:var(--red);margin-top:4px}.film-link:hover{text-decoration:underline}

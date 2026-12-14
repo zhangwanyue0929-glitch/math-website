@@ -1,142 +1,23 @@
-.hall-title {
-    text-align: center;
-    color: #7d352b;
-    font-size: clamp(36px, 5vw, 60px);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    margin-bottom: 28px;
+.hall-container,.hall-extra{width:var(--wide);margin:auto}
+.hall-container{display:grid;grid-template-columns:155px 1fr;gap:6%}
+.people-list{display:flex;flex-direction:column;align-self:start}
+.person-btn{background:none;font:600 21px var(--song);letter-spacing:.15em;padding:16px 10px;border:0;border-bottom:1px solid var(--line);position:relative}
+.person-btn.active,.person-btn:hover{color:var(--red)}
+.person-btn.active:before{content:"";position:absolute;width:9px;height:9px;left:8%;top:45%;background:currentColor;transform:rotate(45deg)}
+.person-main{display:grid;grid-template-columns:minmax(0, .9fr) 1.25fr;align-items:center;gap:6%}
+.person-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;outline:1px solid #b39966;outline-offset:5px;filter:saturate(.84)}
+.person-photo[src$=".svg"]{object-fit:contain;background:#f1ead8;padding:12%}
+.person-copy h2{font-size:clamp(30px,3vw,48px);margin-bottom:16px}
+#person-text{font:18px/1.9 var(--song)}
+.achievement h3{font-size:17px;color:var(--red);margin:16px 0 5px}
+.achievement ul{list-style:none;font-size:15px;color:var(--muted)}
+.achievement li:before{content:"—";margin-right:10px;color:var(--gold)}
+.person-more{margin-top:25px}
+#personVideo{margin:48px auto 0}
+.hall-extra{margin:25px auto;font-size:14px;color:var(--muted)}
+@media(max-width:850px){
+ .hall-container{display:block}.people-list{flex-direction:row;flex-wrap:wrap;margin:0 0 30px}.person-btn{width:33.33%;font-size:17px;padding:12px 4px}
 }
-
-.hall-container {
-    max-width: 1080px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 22px;
-    align-items: start;
-}
-
-.people-list,
-.person-detail {
-    background: rgba(247, 236, 208, 0.92);
-    border: 2px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-}
-
-.people-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 18px 14px;
-}
-
-.person-btn {
-    width: 100%;
-    border: 1px solid #e0c48a;
-    border-radius: 10px;
-    background: #f3e2c0;
-    color: #6e332c;
-    padding: 12px 10px;
-    font-size: 18px;
-    letter-spacing: 0.08em;
-}
-
-.person-btn:hover {
-    border-color: var(--red);
-}
-
-.person-btn.active {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
-}
-
-.person-detail {
-    padding: 22px;
-}
-
-.person-main {
-    display: grid;
-    grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-}
-
-.person-photo {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    object-position: center 18%;
-    border: 8px solid #ead7b0;
-    background: #d9c7a2;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
-}
-
-.person-copy h2 {
-    color: var(--red);
-    font-size: clamp(32px, 4vw, 44px);
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-}
-
-.person-copy p {
-    margin-top: 12px;
-    font-size: clamp(16px, 1.8vw, 20px);
-    line-height: 1.8;
-}
-
-.achievement {
-    margin-top: 18px;
-    padding: 16px 18px 14px;
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-}
-
-.achievement h3 {
-    color: var(--red);
-    font-size: 20px;
-    margin-bottom: 8px;
-}
-
-.achievement li {
-    margin-left: 1.1em;
-    font-size: 17px;
-    line-height: 1.7;
-}
-
-.person-detail .demo-video {
-    margin-top: 18px;
-}
-
-@media (max-width: 860px) {
-    .hall-container,
-    .person-main {
-        grid-template-columns: 1fr;
-    }
-
-    .people-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 12px;
-        scroll-snap-type: x proximity;
-    }
-
-    .person-btn {
-        scroll-snap-align: start;
-    }
-
-    .person-btn {
-        flex: 0 0 auto;
-        width: auto;
-        min-width: 96px;
-        padding: 10px 16px;
-    }
-
-    .person-photo {
-        max-width: 280px;
-        margin: 0 auto;
-        display: block;
-    }
+@media(max-width:600px){
+ .person-main{display:block}.person-photo{float:left;width:36%;margin:8px 7% 12px 6px}.person-copy h2{margin-bottom:7px}#person-text{font-size:16px}.achievement{clear:both;padding-top:4px}#personVideo{margin-top:24px}
 }
